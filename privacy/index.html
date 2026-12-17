@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow Note 隐私政策 / Privacy Policy</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.7 -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+         max-width: 760px; margin: 0 auto; padding: 32px 20px 80px; color: #1d1d1f; background: #fff; }
+  @media (prefers-color-scheme: dark) { body { color: #f5f5f7; background: #111; } a { color: #6ea8ff; } }
+  h1 { font-size: 30px; margin-bottom: 4px; }
+  h2 { font-size: 20px; margin-top: 36px; border-bottom: 1px solid rgba(128,128,128,.3); padding-bottom: 6px; }
+  .meta { color: #86868b; font-size: 14px; }
+  .lang { display: inline-block; margin: 8px 12px 0 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid rgba(128,128,128,.25); vertical-align: top; }
+  .tldr { background: rgba(0,122,255,.08); border-radius: 12px; padding: 14px 18px; }
+</style>
+</head>
+<body>
+
+<p><a class="lang" href="#zh">中文</a><a class="lang" href="#en">English</a></p>
+
+<!-- ===================== 中文 ===================== -->
+<section id="zh">
+<h1>Flow Note 隐私政策</h1>
+<p class="meta">生效日期：2026 年 12 月 16 日 · 开发者：柴栓柱</p>
+
+<div class="tldr">
+<strong>一句话版本：</strong>Flow Note 是一款本地优先的手写笔记应用。你的笔记、录音、照片和 PDF 都保存在你的设备上，
+我们不收集、不上传、不出售你的任何个人数据，也没有广告和第三方统计工具。
+</div>
+
+<h2>1. 我们不收集什么</h2>
+<p>开发者不会收集、接收或存储你的任何数据，包括但不限于：笔记内容、手写笔迹、录音、照片、PDF 文档、识别出的文字、
+设备标识符、使用习惯、位置信息或联系人。应用不包含任何广告 SDK、分析 SDK 或崩溃上报 SDK，也不会对你进行跟踪。</p>
+
+<h2>2. 数据存放在哪里</h2>
+<table>
+<tr><th>数据</th><th>处理方式</th></tr>
+<tr><td>笔记、笔迹、图片、导入的 PDF、闪卡</td><td>仅保存在你设备的 App 沙盒中。</td></tr>
+<tr><td>课堂录音</td><td>仅保存在你的设备上，与笔迹时间轴关联用于回放，不会上传。</td></tr>
+<tr><td>手写文字识别（用于搜索）</td><td>使用 Apple 的 Vision 框架在设备本地完成，识别结果仅保存在你的设备上。</td></tr>
+<tr><td>系统搜索（Spotlight）与小组件</td><td>笔记标题等信息仅写入你设备上的系统索引和 App Group 共享存储，用于本机搜索和小组件展示。</td></tr>
+<tr><td>崩溃与卡死诊断报告</td><td>由 iOS 的 MetricKit 在本机生成并保存，只含调用堆栈、退出原因和设备/系统版本，不含笔记内容。不会自动上传；仅当你在「设置 → 诊断」中主动导出并发送给我们时，我们才会收到。你可随时清除。</td></tr>
+<tr><td>性能统计</td><td>应用在本机记录核心操作（如打开笔记、保存、导出）的耗时数字，仅保留最近的样本，不含笔记内容，可在「设置 → 诊断 → 性能统计」查看和清除。同样不会自动上传，仅在你发送诊断信息邮件时一并发送。</td></tr>
+<tr><td>应用日志</td><td>应用在本机记录关键事件（如保存、导出、备份是否成功）与错误码，仅保存最近的数百条，不含笔记内容。你可以在「设置 → 诊断 → 查看日志」中查看和清除。不会自动上传；仅当你点击「发送诊断信息」并发出邮件时，日志才会随邮件发送给我们。</td></tr>
+<tr><td>设置与偏好</td><td>保存在设备本地（如默认纸张、手指书写开关）。</td></tr>
+</table>
+
+<h2>3. 你主动发起的备份与分享</h2>
+<ul>
+<li><strong>导出备份（.notebackup）：</strong>由你主动触发，文件通过系统分享面板交给你选择的位置（文件 App、AirDrop、网盘等）。之后的存放与处理由你选择的服务负责。</li>
+<li><strong>备份到 iCloud：</strong>由你主动触发，备份文件存入你自己 Apple ID 下的 iCloud Drive（本 App 的专属文件夹），占用你的 iCloud 空间。开发者无法访问你的 iCloud 内容。</li>
+<li><strong>导出 PDF / 图片、系统分享：</strong>由你主动触发，数据只发送到你选择的目标应用或服务。</li>
+</ul>
+
+<h2>4. 应用权限说明</h2>
+<p>发送诊断信息时，你可以选择附带最多 3 张截图（可跳过）。截图由你自行挑选，仅随你发出的这封邮件发送给我们，不会被自动读取或上传。</p>
+<p>你也可以在「设置 → 意见反馈」中向我们发送新需求、功能优化或 BUG 反馈。该功能会打开邮件，内容为你填写的文字，末尾附带应用版本、设备型号和系统版本，并可附带最多 3 张你自行挑选的截图（可不选）。这些内容只会随你亲自发出的这封邮件发送给我们，仅用于处理你的反馈，不会自动上传。</p>
+<ul>
+<li><strong>麦克风：</strong>仅在你使用“课堂录音”时用于录制音频，录音保存在本机。</li>
+<li><strong>照片：</strong>仅在你选择“插入图片”时，访问你主动选中的照片。我们不会读取你的整个相册。</li>
+<li><strong>iCloud：</strong>仅用于你主动触发的备份与恢复。</li>
+</ul>
+
+<h2>5. 订阅与购买</h2>
+<p>Pro 订阅和一次性购买通过 Apple App Store 处理。付款信息由 Apple 管理，开发者不会获得你的银行卡或支付信息。
+Apple 可能向开发者提供匿名的销售与订阅汇总数据，这些数据不包含可识别你个人身份的信息。
+你可以在「设置 → Apple 账户 → 订阅」中管理或取消订阅。</p>
+
+<h2>6. 儿童隐私</h2>
+<p>由于我们不收集任何个人数据，本应用不会收集 13 岁以下儿童的个人信息。</p>
+
+<h2>7. 数据保留与删除</h2>
+<p>你的数据完全由你掌控：删除笔记本或卸载应用，即可删除保存在设备上的数据。
+如你使用过 iCloud 备份，请在「文件」App 的 iCloud Drive 或「设置 → Apple 账户 → iCloud → 管理账户存储空间」中删除对应的备份文件。</p>
+
+<h2>8. 政策变更</h2>
+<p>如果未来功能变化导致数据处理方式改变（例如加入云同步），我们会先更新本政策，并在应用内和 App Store 页面明确告知。</p>
+
+<h2>9. 联系我们</h2>
+<p>如对本政策有疑问，请联系：<a href="mailto:admin@chaisz.com">admin@chaisz.com</a></p>
+</section>
+
+<hr style="margin:48px 0">
+
+<!-- ===================== English ===================== -->
+<section id="en">
+<h1>Flow Note — Privacy Policy</h1>
+<p class="meta">Effective date: December 16, 2026 · Developer: ShuanZhu Chai</p>
+
+<div class="tldr">
+<strong>In short:</strong> Flow Note is a local-first handwriting notes app. Your notes, recordings, photos and PDFs stay on your device.
+We do not collect, upload, sell or share your personal data, and the app contains no ads and no third-party analytics.
+</div>
+
+<h2>1. What we do not collect</h2>
+<p>The developer does not collect, receive or store any of your data, including note content, handwriting, audio recordings, photos,
+PDF documents, recognized text, device identifiers, usage data, location or contacts. The app contains no advertising, analytics or
+crash-reporting SDKs and does not track you.</p>
+
+<h2>2. Where your data lives</h2>
+<table>
+<tr><th>Data</th><th>Handling</th></tr>
+<tr><td>Notes, ink, images, imported PDFs, flashcards</td><td>Stored only in the app's sandbox on your device.</td></tr>
+<tr><td>Lecture audio recordings</td><td>Stored on your device only, linked to the ink timeline for playback. Never uploaded.</td></tr>
+<tr><td>Handwriting recognition (for search)</td><td>Performed on-device with Apple's Vision framework; results stay on your device.</td></tr>
+<tr><td>System search (Spotlight) and widgets</td><td>Titles and similar metadata are written only to the on-device system index and the shared App Group container, for local search and widget display.</td></tr>
+<tr><td>Crash and hang diagnostics</td><td>Generated on-device by iOS MetricKit and stored locally. They contain call stacks, exit reasons and device/OS version only — never note content. Nothing is uploaded automatically; we receive a report only if you export it in Settings → Diagnostics and send it to us. You can clear them at any time.</td></tr>
+<tr><td>Performance statistics</td><td>The app records on-device timings of core operations (e.g. opening a note, saving, exporting) — numbers only, a limited number of recent samples, never note content. View or clear them in Settings → Diagnostics → Performance. Not uploaded automatically; included only when you send the diagnostics email.</td></tr>
+<tr><td>App logs</td><td>The app records key events (e.g. whether a save, export or backup succeeded) and error codes on-device, keeping only the most recent few hundred entries and never note content. View or clear them in Settings → Diagnostics → View Log. Nothing is uploaded automatically; logs reach us only if you tap "Send Diagnostics" and send the email.</td></tr>
+<tr><td>Settings and preferences</td><td>Stored locally on the device.</td></tr>
+</table>
+
+<h2>3. Backups and sharing you initiate</h2>
+<ul>
+<li><strong>Export backup (.notebackup):</strong> triggered by you; the file is handed to the destination you choose through the system share sheet. What happens next is governed by that service.</li>
+<li><strong>Back up to iCloud:</strong> triggered by you; the backup is saved to the app's folder in <em>your own</em> iCloud Drive and counts toward your iCloud storage. The developer cannot access it.</li>
+<li><strong>Export PDF / images, system share:</strong> triggered by you; data goes only to the app or service you pick.</li>
+</ul>
+
+<h2>4. Permissions</h2>
+<p>When sending diagnostics you may optionally attach up to 3 screenshots (you can skip this). You choose them yourself; they are sent only with the email you send and are never read or uploaded automatically.</p>
+<p>You can also send us a feature request, an improvement suggestion or a bug report from Settings → Feedback. This opens an email containing the text you write, followed by the app version, device model and system version, and optionally up to 3 screenshots you choose yourself. It is sent to us only when you send that email, is used only to handle your feedback, and is never uploaded automatically.</p>
+<ul>
+<li><strong>Microphone:</strong> used only when you record a lecture; recordings stay on your device.</li>
+<li><strong>Photos:</strong> used only when you choose "Insert image", and only for the photos you select. The app does not read your whole library.</li>
+<li><strong>iCloud:</strong> used only for backup and restore that you initiate.</li>
+</ul>
+
+<h2>5. Subscriptions and purchases</h2>
+<p>Pro subscriptions and one-time purchases are processed by the Apple App Store. Apple manages your payment information; the developer never receives your card or payment details.
+Apple may provide the developer with aggregated, anonymous sales and subscription reports that do not identify you. Manage or cancel subscriptions in Settings → Apple Account → Subscriptions.</p>
+
+<h2>6. Children's privacy</h2>
+<p>Because we collect no personal data, the app does not knowingly collect personal information from children under 13.</p>
+
+<h2>7. Retention and deletion</h2>
+<p>You are in full control. Deleting a notebook or uninstalling the app removes the data stored on your device.
+If you created iCloud backups, delete them in the Files app (iCloud Drive) or in Settings → Apple Account → iCloud → Manage Account Storage.</p>
+
+<h2>8. Changes to this policy</h2>
+<p>If a future feature changes how data is handled (for example cloud sync), we will update this policy first and clearly notify you in the app and on the App Store page.</p>
+
+<h2>9. Contact</h2>
+<p>Questions about this policy: <a href="mailto:admin@chaisz.com">admin@chaisz.com</a></p>
+</section>
+
+</body>
+</html>

@@ -3,150 +3,347 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flow Note 隐私政策 / Privacy Policy</title>
+<title>Flow Note · 手写优先的笔记本，iPad 与 iPhone</title>
+<meta name="description" content="Flow Note 是一款手写优先的笔记应用：Apple Pencil 压感书写、PDF 批注、课堂录音时间轴、手写搜索与闪卡。数据保存在你的设备上，无广告、无追踪。">
+<meta property="og:title" content="Flow Note · 手写优先的笔记本">
+<meta property="og:description" content="Apple Pencil 压感书写、PDF 批注、手写搜索、课堂录音与闪卡。数据留在你的设备上。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://note.chaisz.com/assets/icon.png">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <style>
-  :root { color-scheme: light dark; }
-  body { font: 16px/1.7 -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
-         max-width: 760px; margin: 0 auto; padding: 32px 20px 80px; color: #1d1d1f; background: #fff; }
-  @media (prefers-color-scheme: dark) { body { color: #f5f5f7; background: #111; } a { color: #6ea8ff; } }
-  h1 { font-size: 30px; margin-bottom: 4px; }
-  h2 { font-size: 20px; margin-top: 36px; border-bottom: 1px solid rgba(128,128,128,.3); padding-bottom: 6px; }
-  .meta { color: #86868b; font-size: 14px; }
-  .lang { display: inline-block; margin: 8px 12px 0 0; }
-  table { border-collapse: collapse; width: 100%; font-size: 15px; }
-  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid rgba(128,128,128,.25); vertical-align: top; }
-  .tldr { background: rgba(0,122,255,.08); border-radius: 12px; padding: 14px 18px; }
+  :root {
+    color-scheme: light dark;
+    --bg: #fbfbfd; --card: #ffffff; --text: #1d1d1f; --muted: #6e6e73; --line: rgba(0,0,0,.08);
+    --accent: #4a6fa5; --accent-2: #7c5cbf; --soft: rgba(74,111,165,.10);
+    --paper: #fafaf5; --paper-line: rgba(70,110,170,.22); --ink: #23262d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0b0b0d; --card: #17171a; --text: #f5f5f7; --muted: #a1a1a6; --line: rgba(255,255,255,.10);
+            --accent: #7da2dd; --accent-2: #a78bfa; --soft: rgba(125,162,221,.14);
+            --paper: #1f2024; --paper-line: rgba(255,255,255,.10); --ink: #f2f2f2; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 17px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+         -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+  /* top bar */
+  header { position: sticky; top: 0; z-index: 10; backdrop-filter: saturate(180%) blur(18px);
+           background: color-mix(in srgb, var(--bg) 78%, transparent); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); }
+  .brand img { width: 28px; height: 28px; border-radius: 7px; }
+  nav { display: flex; gap: 22px; font-size: 15px; }
+  nav a { color: var(--muted); }
+  nav a:hover { color: var(--text); text-decoration: none; }
+  @media (max-width: 640px) { nav .hide-sm { display: none; } }
+
+  /* hero */
+  .hero { padding: 64px 0 40px; text-align: center; }
+  .hero .icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 12px 32px rgba(0,0,0,.18); }
+  h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.1; margin: 22px 0 12px; letter-spacing: -.02em; }
+  .grad { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: clamp(17px, 2.4vw, 21px); color: var(--muted); max-width: 640px; margin: 0 auto 28px; }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 24px; border-radius: 999px; font-weight: 600; font-size: 16px; border: 1px solid transparent; cursor: pointer; }
+  .btn.primary { background: var(--text); color: var(--bg); }
+  .btn.primary:hover { text-decoration: none; opacity: .88; }
+  .btn.ghost { background: var(--soft); color: var(--accent); }
+  .btn.ghost:hover { text-decoration: none; }
+  .btn[aria-disabled="true"] { opacity: .55; cursor: default; }
+  .note { margin-top: 12px; font-size: 14px; color: var(--muted); }
+
+  /* device mock (pure SVG/CSS, no personal content) */
+  .device { margin: 44px auto 0; max-width: 860px; border-radius: 28px; padding: 12px; background: linear-gradient(145deg, #3a3b40, #151619);
+            box-shadow: 0 40px 80px -20px rgba(40,50,90,.45); }
+  .screen { border-radius: 18px; overflow: hidden; background: #e5e5ea; }
+  .toolbar { display: flex; align-items: center; gap: 14px; padding: 10px 16px; background: color-mix(in srgb, var(--card) 92%, #888); border-bottom: 1px solid var(--line); }
+  .dot { width: 18px; height: 18px; border-radius: 50%; }
+  .tool { width: 28px; height: 28px; border-radius: 50%; background: var(--soft); }
+  .tool.on { background: var(--accent); }
+  .sep { width: 1px; height: 22px; background: var(--line); }
+  .stage { display: flex; justify-content: center; padding: 22px 0 0; background: #e5e5ea; }
+  @media (prefers-color-scheme: dark) { .stage, .screen { background: #2a2a2d; } }
+  .paper { width: min(72%, 540px); aspect-ratio: 3/3.6; background: var(--paper); border-radius: 6px 6px 0 0;
+           box-shadow: 0 2px 12px rgba(0,0,0,.12); position: relative; overflow: hidden; }
+  .paper svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  /* sections */
+  section { padding: 76px 0; }
+  .eyebrow { color: var(--accent); font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+  h2 { font-size: clamp(28px, 4.4vw, 42px); line-height: 1.18; margin: 8px 0 14px; letter-spacing: -.015em; }
+  .sub { color: var(--muted); max-width: 640px; margin: 0 0 36px; }
+  .center { text-align: center; } .center .sub { margin-left: auto; margin-right: auto; }
+
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
+  .card .ico { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; font-size: 24px;
+               background: var(--soft); margin-bottom: 14px; }
+  .card h3 { margin: 0 0 6px; font-size: 19px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(255,159,10,.16); color: #d98200; vertical-align: 2px; margin-left: 6px; }
+
+  .band { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 820px; margin: 0 auto; }
+  .chip { padding: 8px 16px; border-radius: 999px; background: var(--soft); color: var(--accent); font-size: 15px; font-weight: 600; }
+
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+  th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+  th { font-size: 14px; color: var(--muted); font-weight: 600; background: color-mix(in srgb, var(--card) 94%, #888); }
+  tr:last-child td { border-bottom: 0; }
+  td.c, th.c { text-align: center; width: 22%; }
+  .yes { color: #2e9e5b; font-weight: 700; } .no { color: var(--muted); }
+
+  .privacy { display: grid; gap: 28px; grid-template-columns: 1fr; align-items: center; }
+  @media (min-width: 820px) { .privacy { grid-template-columns: 1.1fr .9fr; } }
+  .shield { font-size: 84px; text-align: center; }
+  ul.ticks { list-style: none; padding: 0; margin: 0; }
+  ul.ticks li { padding: 6px 0 6px 30px; position: relative; }
+  ul.ticks li::before { content: "✓"; position: absolute; left: 0; color: #2e9e5b; font-weight: 800; }
+
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; margin-bottom: 12px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--muted); margin: 10px 0 0; font-size: 15.5px; }
+
+  .final { text-align: center; }
+  footer { border-top: 1px solid var(--line); padding: 30px 0 50px; color: var(--muted); font-size: 14px; }
+  footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; }
+  footer .links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 </style>
 </head>
 <body>
 
-<p><a class="lang" href="#zh">中文</a><a class="lang" href="#en">English</a></p>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="Flow Note 图标"> Flow Note</a>
+    <nav>
+      <a class="hide-sm" href="#features">功能</a>
+      <a class="hide-sm" href="#pro">免费与 Pro</a>
+      <a class="hide-sm" href="#privacy">隐私</a>
+      <a href="#download">下载</a>
+    </nav>
+  </div>
+</header>
 
-<!-- ===================== 中文 ===================== -->
-<section id="zh">
-<h1>Flow Note 隐私政策</h1>
-<p class="meta">生效日期：2026 年 12 月 16 日 · 开发者：柴栓柱</p>
+<main id="top">
+<!-- ============ HERO ============ -->
+<div class="wrap hero">
+  <img class="icon" src="assets/icon.png" alt="Flow Note">
+  <h1>写字，<span class="grad">本该行云流水</span></h1>
+  <p class="lead">Flow Note 是一款手写优先的笔记本。Apple Pencil 压感书写、PDF 批注、手写搜索、课堂录音与闪卡，数据留在你自己的设备上。</p>
+  <div class="cta">
+    <a id="download-btn" class="btn primary" href="#download">App Store 下载</a>
+    <a class="btn ghost" href="#features">了解功能</a>
+  </div>
+  <p class="note" id="hero-note">适用于 iPad 与 iPhone · 需要 iOS / iPadOS 17 或更高版本</p>
 
-<div class="tldr">
-<strong>一句话版本：</strong>Flow Note 是一款本地优先的手写笔记应用。你的笔记、录音、照片和 PDF 都保存在你的设备上，
-我们不收集、不上传、不出售你的任何个人数据，也没有广告和第三方统计工具。
+  <div class="device" role="img" aria-label="Flow Note 在 iPad 上的手写笔记示意图">
+    <div class="screen">
+      <div class="toolbar">
+        <span class="tool"></span><span class="tool"></span><span class="sep"></span>
+        <span class="tool on"></span><span class="tool"></span><span class="tool"></span><span class="tool"></span>
+        <span class="sep"></span>
+        <span class="dot" style="background:#111"></span><span class="dot" style="background:#2f5fd0"></span>
+        <span class="dot" style="background:#d0463f"></span><span class="dot" style="background:#3c9a55"></span>
+        <span class="dot" style="background:#e8812e"></span>
+      </div>
+      <div class="stage">
+        <div class="paper">
+          <svg viewBox="0 0 300 360" preserveAspectRatio="none" aria-hidden="true">
+            <g stroke="var(--paper-line)" stroke-width="1">
+              <path d="M0 40H300M0 64H300M0 88H300M0 112H300M0 136H300M0 160H300M0 184H300M0 208H300M0 232H300M0 256H300M0 280H300M0 304H300M0 328H300M0 352H300"/>
+            </g>
+            <path d="M44 0V360" stroke="rgba(208,70,63,.35)" stroke-width="1.2"/>
+            <g fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M58 56c6-14 12-14 14 0s-6 18-12 14M80 60c4-8 8-8 10 0s6 6 10-2M106 52v16M106 60c8-8 16-8 16 2s-8 8-16 8"/>
+              <path d="M130 58c4-10 12-10 14 0M150 50l-4 20M158 60c8-6 14-4 14 4s-8 8-14 4"/>
+              <path d="M58 104c20-6 40 6 60-2s36-4 56 0" stroke-width="2"/>
+              <path d="M58 128c14-8 26 8 40 0s26-6 40 2 26 4 40-4"/>
+              <path d="M58 152c18-4 34 6 50 0s30-6 46 0"/>
+            </g>
+            <g fill="none" stroke="#2f5fd0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M62 196c14-18 28 16 44-2s30 16 46-2 30-6 46 4"/>
+              <path d="M62 224l30-14 30 14 30-14 30 14" stroke-width="2"/>
+            </g>
+            <rect x="58" y="242" width="150" height="14" rx="3" fill="rgba(255,214,10,.45)"/>
+            <g fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round">
+              <path d="M62 250c10-8 20 4 30-2s22-4 32 2 22 2 32-4 22-2 28 2"/>
+              <path d="M58 276c24-4 44 8 70 0s50-6 74 2"/>
+              <path d="M58 300c18-6 36 6 54 0"/>
+            </g>
+            <circle cx="238" cy="300" r="26" fill="none" stroke="#d0463f" stroke-width="2.4"/>
+            <path d="M226 300l8 9 16-18" fill="none" stroke="#d0463f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
-<h2>1. 我们不收集什么</h2>
-<p>开发者不会收集、接收或存储你的任何数据，包括但不限于：笔记内容、手写笔迹、录音、照片、PDF 文档、识别出的文字、
-设备标识符、使用习惯、位置信息或联系人。应用不包含任何广告 SDK、分析 SDK 或崩溃上报 SDK，也不会对你进行跟踪。</p>
-
-<h2>2. 数据存放在哪里</h2>
-<table>
-<tr><th>数据</th><th>处理方式</th></tr>
-<tr><td>笔记、笔迹、图片、导入的 PDF、闪卡</td><td>仅保存在你设备的 App 沙盒中。</td></tr>
-<tr><td>课堂录音</td><td>仅保存在你的设备上，与笔迹时间轴关联用于回放，不会上传。</td></tr>
-<tr><td>手写文字识别（用于搜索）</td><td>使用 Apple 的 Vision 框架在设备本地完成，识别结果仅保存在你的设备上。</td></tr>
-<tr><td>系统搜索（Spotlight）与小组件</td><td>笔记标题等信息仅写入你设备上的系统索引和 App Group 共享存储，用于本机搜索和小组件展示。</td></tr>
-<tr><td>崩溃与卡死诊断报告</td><td>由 iOS 的 MetricKit 在本机生成并保存，只含调用堆栈、退出原因和设备/系统版本，不含笔记内容。不会自动上传；仅当你在「设置 → 诊断」中主动导出并发送给我们时，我们才会收到。你可随时清除。</td></tr>
-<tr><td>性能统计</td><td>应用在本机记录核心操作（如打开笔记、保存、导出）的耗时数字，仅保留最近的样本，不含笔记内容，可在「设置 → 诊断 → 性能统计」查看和清除。同样不会自动上传，仅在你发送诊断信息邮件时一并发送。</td></tr>
-<tr><td>应用日志</td><td>应用在本机记录关键事件（如保存、导出、备份是否成功）与错误码，仅保存最近的数百条，不含笔记内容。你可以在「设置 → 诊断 → 查看日志」中查看和清除。不会自动上传；仅当你点击「发送诊断信息」并发出邮件时，日志才会随邮件发送给我们。</td></tr>
-<tr><td>设置与偏好</td><td>保存在设备本地（如默认纸张、手指书写开关）。</td></tr>
-</table>
-
-<h2>3. 你主动发起的备份与分享</h2>
-<ul>
-<li><strong>导出备份（.notebackup）：</strong>由你主动触发，文件通过系统分享面板交给你选择的位置（文件 App、AirDrop、网盘等）。之后的存放与处理由你选择的服务负责。</li>
-<li><strong>备份到 iCloud：</strong>由你主动触发，备份文件存入你自己 Apple ID 下的 iCloud Drive（本 App 的专属文件夹），占用你的 iCloud 空间。开发者无法访问你的 iCloud 内容。</li>
-<li><strong>导出 PDF / 图片、系统分享：</strong>由你主动触发，数据只发送到你选择的目标应用或服务。</li>
-</ul>
-
-<h2>4. 应用权限说明</h2>
-<p>发送诊断信息时，你可以选择附带最多 3 张截图（可跳过）。截图由你自行挑选，仅随你发出的这封邮件发送给我们，不会被自动读取或上传。</p>
-<p>你也可以在「设置 → 意见反馈」中向我们发送新需求、功能优化或 BUG 反馈。该功能会打开邮件，内容为你填写的文字，末尾附带应用版本、设备型号和系统版本，并可附带最多 3 张你自行挑选的截图（可不选）。这些内容只会随你亲自发出的这封邮件发送给我们，仅用于处理你的反馈，不会自动上传。</p>
-<ul>
-<li><strong>麦克风：</strong>仅在你使用“课堂录音”时用于录制音频，录音保存在本机。</li>
-<li><strong>照片：</strong>仅在你选择“插入图片”时，访问你主动选中的照片。我们不会读取你的整个相册。</li>
-<li><strong>iCloud：</strong>仅用于你主动触发的备份与恢复。</li>
-</ul>
-
-<h2>5. 订阅与购买</h2>
-<p>Pro 订阅和一次性购买通过 Apple App Store 处理。付款信息由 Apple 管理，开发者不会获得你的银行卡或支付信息。
-Apple 可能向开发者提供匿名的销售与订阅汇总数据，这些数据不包含可识别你个人身份的信息。
-你可以在「设置 → Apple 账户 → 订阅」中管理或取消订阅。</p>
-
-<h2>6. 儿童隐私</h2>
-<p>由于我们不收集任何个人数据，本应用不会收集 13 岁以下儿童的个人信息。</p>
-
-<h2>7. 数据保留与删除</h2>
-<p>你的数据完全由你掌控：删除笔记本或卸载应用，即可删除保存在设备上的数据。
-如你使用过 iCloud 备份，请在「文件」App 的 iCloud Drive 或「设置 → Apple 账户 → iCloud → 管理账户存储空间」中删除对应的备份文件。</p>
-
-<h2>8. 政策变更</h2>
-<p>如果未来功能变化导致数据处理方式改变（例如加入云同步），我们会先更新本政策，并在应用内和 App Store 页面明确告知。</p>
-
-<h2>9. 联系我们</h2>
-<p>如对本政策有疑问，请联系：<a href="mailto:admin@chaisz.com">admin@chaisz.com</a></p>
+<!-- ============ FEATURES ============ -->
+<section id="features">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">功能</div>
+      <h2>为认真记笔记的人设计</h2>
+      <p class="sub">从课堂、会议到创作草稿，把写、看、听、复习放在同一个本子里。</p>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="ico">✍️</div><h3>压感手写</h3><p>基于 PencilKit，Apple Pencil 书写低延迟、有笔锋。钢笔、荧光笔、橡皮、套索一应俱全，撤销重做统一处理。</p></div>
+      <div class="card"><div class="ico">🖌️</div><h3>创作笔刷</h3><p>压感墨水免费使用；颗粒炭笔、扁平马克笔为 Pro 笔刷，笔迹可保存、可导出。</p></div>
+      <div class="card"><div class="ico">📄</div><h3>PDF 批注</h3><p>导入课件、论文、书籍，直接在页面上书写批注。支持上千页的大文件、目录跳转，导出时批注与原文一起保存。</p></div>
+      <div class="card"><div class="ico">🔎</div><h3>手写搜索</h3><p>手写内容在本机识别并建立索引，在资料库里搜关键词就能找到当时写下的那一页，也支持系统 Spotlight。</p></div>
+      <div class="card"><div class="ico">🎙️</div><h3>课堂录音时间轴</h3><p>边录音边记笔记，每一笔都与录音时间点对应，回听时能跳到当时写下的位置。</p></div>
+      <div class="card"><div class="ico">🗂️</div><h3>闪卡复习</h3><p>把手写重点一键做成闪卡，随时抽背；笔记本还可按学期、科目整理。</p></div>
+      <div class="card"><div class="ico">♾️</div><h3>无限画布与图层</h3><p>脑图、草稿不受页面限制；多图层让底稿与批注分开，改起来互不干扰。</p></div>
+      <div class="card"><div class="ico">🖼️</div><h3>图片与分享</h3><p>插入照片、移动缩放旋转；从其他 App 分享 PDF 直接导入；导出 PDF、PNG（透明背景为 Pro）。</p></div>
+    </div>
+  </div>
 </section>
 
-<hr style="margin:48px 0">
-
-<!-- ===================== English ===================== -->
-<section id="en">
-<h1>Flow Note — Privacy Policy</h1>
-<p class="meta">Effective date: December 16, 2026 · Developer: ShuanZhu Chai</p>
-
-<div class="tldr">
-<strong>In short:</strong> Flow Note is a local-first handwriting notes app. Your notes, recordings, photos and PDFs stay on your device.
-We do not collect, upload, sell or share your personal data, and the app contains no ads and no third-party analytics.
-</div>
-
-<h2>1. What we do not collect</h2>
-<p>The developer does not collect, receive or store any of your data, including note content, handwriting, audio recordings, photos,
-PDF documents, recognized text, device identifiers, usage data, location or contacts. The app contains no advertising, analytics or
-crash-reporting SDKs and does not track you.</p>
-
-<h2>2. Where your data lives</h2>
-<table>
-<tr><th>Data</th><th>Handling</th></tr>
-<tr><td>Notes, ink, images, imported PDFs, flashcards</td><td>Stored only in the app's sandbox on your device.</td></tr>
-<tr><td>Lecture audio recordings</td><td>Stored on your device only, linked to the ink timeline for playback. Never uploaded.</td></tr>
-<tr><td>Handwriting recognition (for search)</td><td>Performed on-device with Apple's Vision framework; results stay on your device.</td></tr>
-<tr><td>System search (Spotlight) and widgets</td><td>Titles and similar metadata are written only to the on-device system index and the shared App Group container, for local search and widget display.</td></tr>
-<tr><td>Crash and hang diagnostics</td><td>Generated on-device by iOS MetricKit and stored locally. They contain call stacks, exit reasons and device/OS version only — never note content. Nothing is uploaded automatically; we receive a report only if you export it in Settings → Diagnostics and send it to us. You can clear them at any time.</td></tr>
-<tr><td>Performance statistics</td><td>The app records on-device timings of core operations (e.g. opening a note, saving, exporting) — numbers only, a limited number of recent samples, never note content. View or clear them in Settings → Diagnostics → Performance. Not uploaded automatically; included only when you send the diagnostics email.</td></tr>
-<tr><td>App logs</td><td>The app records key events (e.g. whether a save, export or backup succeeded) and error codes on-device, keeping only the most recent few hundred entries and never note content. View or clear them in Settings → Diagnostics → View Log. Nothing is uploaded automatically; logs reach us only if you tap "Send Diagnostics" and send the email.</td></tr>
-<tr><td>Settings and preferences</td><td>Stored locally on the device.</td></tr>
-</table>
-
-<h2>3. Backups and sharing you initiate</h2>
-<ul>
-<li><strong>Export backup (.notebackup):</strong> triggered by you; the file is handed to the destination you choose through the system share sheet. What happens next is governed by that service.</li>
-<li><strong>Back up to iCloud:</strong> triggered by you; the backup is saved to the app's folder in <em>your own</em> iCloud Drive and counts toward your iCloud storage. The developer cannot access it.</li>
-<li><strong>Export PDF / images, system share:</strong> triggered by you; data goes only to the app or service you pick.</li>
-</ul>
-
-<h2>4. Permissions</h2>
-<p>When sending diagnostics you may optionally attach up to 3 screenshots (you can skip this). You choose them yourself; they are sent only with the email you send and are never read or uploaded automatically.</p>
-<p>You can also send us a feature request, an improvement suggestion or a bug report from Settings → Feedback. This opens an email containing the text you write, followed by the app version, device model and system version, and optionally up to 3 screenshots you choose yourself. It is sent to us only when you send that email, is used only to handle your feedback, and is never uploaded automatically.</p>
-<ul>
-<li><strong>Microphone:</strong> used only when you record a lecture; recordings stay on your device.</li>
-<li><strong>Photos:</strong> used only when you choose "Insert image", and only for the photos you select. The app does not read your whole library.</li>
-<li><strong>iCloud:</strong> used only for backup and restore that you initiate.</li>
-</ul>
-
-<h2>5. Subscriptions and purchases</h2>
-<p>Pro subscriptions and one-time purchases are processed by the Apple App Store. Apple manages your payment information; the developer never receives your card or payment details.
-Apple may provide the developer with aggregated, anonymous sales and subscription reports that do not identify you. Manage or cancel subscriptions in Settings → Apple Account → Subscriptions.</p>
-
-<h2>6. Children's privacy</h2>
-<p>Because we collect no personal data, the app does not knowingly collect personal information from children under 13.</p>
-
-<h2>7. Retention and deletion</h2>
-<p>You are in full control. Deleting a notebook or uninstalling the app removes the data stored on your device.
-If you created iCloud backups, delete them in the Files app (iCloud Drive) or in Settings → Apple Account → iCloud → Manage Account Storage.</p>
-
-<h2>8. Changes to this policy</h2>
-<p>If a future feature changes how data is handled (for example cloud sync), we will update this policy first and clearly notify you in the app and on the App Store page.</p>
-
-<h2>9. Contact</h2>
-<p>Questions about this policy: <a href="mailto:admin@chaisz.com">admin@chaisz.com</a></p>
+<!-- ============ PAPER ============ -->
+<section class="band">
+  <div class="wrap center">
+    <div class="eyebrow">纸张</div>
+    <h2>14 种纸张，浅色与深色</h2>
+    <p class="sub">不同场景用不同的本子。深色模式下，浅色纸张可以自动变深，笔迹颜色同步反相，夜里写字也舒服。</p>
+    <div class="chips">
+      <span class="chip">空白</span><span class="chip">横线</span><span class="chip">方格</span><span class="chip">点阵</span>
+      <span class="chip">大学横线</span><span class="chip">密横线</span><span class="chip">左页边</span><span class="chip">康奈尔</span>
+      <span class="chip">清单</span><span class="chip">五线谱</span><span class="chip">分镜</span><span class="chip">等轴测</span>
+      <span class="chip">练字格</span><span class="chip">工程坐标</span>
+    </div>
+  </div>
 </section>
 
+<!-- ============ MORE ============ -->
+<section>
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">细节</div>
+      <h2>顺手，是一个个细节堆出来的</h2>
+    </div>
+    <div class="grid" style="margin-top:36px">
+      <div class="card"><div class="ico">✏️</div><h3>Pencil 双击</h3><p>双击 Apple Pencil 切换工具，动作可在设置里自定义。</p></div>
+      <div class="card"><div class="ico">📱</div><h3>iPhone 也好用</h3><p>手指书写开关一键切换；还有“轻标注”模式，随时翻看、随手批一笔。</p></div>
+      <div class="card"><div class="ico">🧩</div><h3>桌面小组件</h3><p>最近的笔记放在主屏幕，点一下直接回到上次写的地方。</p></div>
+      <div class="card"><div class="ico">☁️</div><h3>iCloud 备份与恢复</h3><p>用你自己的 iCloud 备份笔记，换设备也能一键恢复。</p></div>
+      <div class="card"><div class="ico">📚</div><h3>模板包</h3><p>课堂、创作等多套模板包，新建笔记本时直接套用。</p></div>
+      <div class="card"><div class="ico">🗑️</div><h3>回收站与收藏</h3><p>误删可以找回；常用笔记加星标，按文件夹、科目、学期分类。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRO ============ -->
+<section id="pro" class="band">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">免费与 Pro</div>
+      <h2>免费就够用，需要时再升级</h2>
+      <p class="sub">核心的书写、PDF 批注、搜索、导出都可以免费使用。Pro 面向重度用户，支持月订阅、年订阅和买断。</p>
+    </div>
+    <table>
+      <thead><tr><th>功能</th><th class="c">免费</th><th class="c">Pro</th></tr></thead>
+      <tbody>
+        <tr><td>手写、PDF 批注、手写搜索、PDF / 图片导出</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+        <tr><td>笔记本数量</td><td class="c no">最多 7 本</td><td class="c yes">无限</td></tr>
+        <tr><td>课堂录音时长</td><td class="c no">每本 60 分钟</td><td class="c yes">无限</td></tr>
+        <tr><td>闪卡数量</td><td class="c no">每本 20 张</td><td class="c yes">无限</td></tr>
+        <tr><td>炭笔、马克笔等高级笔刷</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+        <tr><td>透明背景 PNG 导出</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+        <tr><td>iCloud 备份与恢复</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+      </tbody>
+    </table>
+    <p class="note center" style="text-align:center">订阅通过 Apple 内购完成，可在 App Store 账户中随时管理或取消。教育优惠请查看 App 内说明。</p>
+  </div>
+</section>
+
+<!-- ============ PRIVACY ============ -->
+<section id="privacy">
+  <div class="wrap privacy">
+    <div>
+      <div class="eyebrow">隐私</div>
+      <h2>你的笔记，只属于你</h2>
+      <p class="sub" style="margin-bottom:18px">Flow Note 是本地优先的应用。</p>
+      <ul class="ticks">
+        <li>笔记、笔迹、录音、照片和 PDF 都保存在你的设备上</li>
+        <li>没有广告，没有第三方统计，没有账号注册</li>
+        <li>开发者不会收集、上传或出售你的任何数据</li>
+        <li>手写识别在本机完成，不上传到服务器</li>
+        <li>问题反馈由你主动发出邮件，附带什么内容由你决定</li>
+      </ul>
+      <p style="margin-top:18px"><a href="privacy/">阅读完整隐私政策 →</a></p>
+    </div>
+    <div class="shield" aria-hidden="true">🔒</div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="band">
+  <div class="wrap" style="max-width:780px">
+    <div class="center"><div class="eyebrow">常见问题</div><h2>你可能想知道</h2></div>
+    <div style="margin-top:30px">
+      <details><summary>需要 Apple Pencil 吗？</summary><p>推荐使用，体验最好，但不是必须。打开“手指书写”后，用手指也可以写字，iPhone 上默认开启。</p></details>
+      <details><summary>支持哪些设备？</summary><p>iPad 与 iPhone，系统需 iOS / iPadOS 17.0 或更高版本。iPad 配 Apple Pencil 能获得完整的压感书写体验。</p></details>
+      <details><summary>笔记会上传到你们的服务器吗？</summary><p>不会。数据保存在你的设备上；你可以选择用自己的 iCloud 备份。开发者看不到你的笔记内容。</p></details>
+      <details><summary>换新设备怎么迁移？</summary><p>在旧设备的「设置 → 备份与恢复」里创建 iCloud 备份，在新设备上恢复即可。</p></details>
+      <details><summary>订阅后怎么取消？</summary><p>在 iPhone / iPad 的「设置 → 你的名字 → 订阅」里管理或取消，也可以在 App 内「恢复购买」。</p></details>
+      <details><summary>遇到问题或有建议怎么反馈？</summary><p>在 App 里打开「设置 → 意见反馈」，选择新需求、功能优化或 BUG 反馈，写下想法并可附最多 3 张截图，即可发邮件给我们。也可以直接写信到 <a href="mailto:admin@chaisz.com">admin@chaisz.com</a>。</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DOWNLOAD ============ -->
+<section id="download" class="final">
+  <div class="wrap">
+    <img class="icon" src="assets/icon.png" alt="" style="width:84px;height:84px;border-radius:19px;box-shadow:0 10px 28px rgba(0,0,0,.18)">
+    <h2 style="margin-top:20px">现在就开始写</h2>
+    <p class="sub" style="margin-left:auto;margin-right:auto">在 App Store 搜索 “Flow Note”，免费下载。</p>
+    <div class="cta">
+      <a id="store-btn" class="btn primary" href="#download" aria-disabled="true">前往 App Store 下载</a>
+      <a class="btn ghost" href="mailto:admin@chaisz.com?subject=Flow%20Note%20上架通知">上架后通知我</a>
+    </div>
+    <p class="note" id="store-note">即将登陆 App Store，敬请期待。</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <div>© 2026 Flow Note · 柴栓柱</div>
+    <div class="links">
+      <a href="privacy/">隐私政策</a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener">使用条款（Apple 标准 EULA）</a>
+      <a href="mailto:admin@chaisz.com">联系我们：admin@chaisz.com</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Fill in after the app is live, e.g. "https://apps.apple.com/cn/app/flow-note/id1234567890".
+  // While empty, the download buttons show a "coming soon" state.
+  var APP_STORE_URL = "";
+
+  if (APP_STORE_URL) {
+    ["download-btn", "store-btn"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.href = APP_STORE_URL;
+      el.removeAttribute("aria-disabled");
+      el.setAttribute("rel", "noopener");
+    });
+    var n = document.getElementById("store-note"); if (n) n.textContent = "免费下载，内含可选的 Pro 订阅。";
+  } else {
+    var hero = document.getElementById("hero-note");
+    if (hero) hero.textContent = "即将登陆 App Store · 适用于 iPad 与 iPhone（iOS / iPadOS 17+）";
+    var s = document.getElementById("store-btn");
+    if (s) s.addEventListener("click", function (e) { e.preventDefault(); });
+  }
+</script>
 </body>
 </html>

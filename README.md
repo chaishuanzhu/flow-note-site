@@ -1,8 +1,12 @@
-# Flow Note – Privacy Policy
+# Flow Note – website
 
-Public privacy policy for the **Flow Note** iOS app.
+Landing page and privacy policy for the **Flow Note** iOS app.
+Published at https://note.chaisz.com (GitHub Pages).
 
-Published at: https://note.chaisz.com
+- `/` – landing page (features, free vs Pro, download)
+- `/privacy/` – privacy policy
 
-This repository contains only the policy page (no app source code).
+This repository contains only the website (no app source code).
+When the app is live, set `APP_STORE_URL` at the bottom of `index.html`.
+
 Contact: admin@chaisz.com
