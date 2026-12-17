@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow Note – Politique de confidentialité</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Helvetica Neue", sans-serif;
+         max-width: 760px; margin: 0 auto; padding: 32px 20px 80px; color: #1d1d1f; background: #fff; }
+  @media (prefers-color-scheme: dark) { body { color: #f5f5f7; background: #111; } a { color: #6ea8ff; } }
+  h1 { font-size: 30px; margin-bottom: 4px; }
+  h2 { font-size: 20px; margin-top: 36px; border-bottom: 1px solid rgba(128,128,128,.3); padding-bottom: 6px; }
+  .meta { color: #86868b; font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid rgba(128,128,128,.25); vertical-align: top; }
+  .tldr { background: rgba(0,122,255,.08); border-radius: 12px; padding: 14px 18px; }
+</style>
+</head>
+<body>
+
+<p><a href="../">← Retour à l’accueil</a> · <a href="../terms/">Conditions d’utilisation</a></p>
+
+<h1>Flow Note – Politique de confidentialité</h1>
+<p class="meta">Date d’entrée en vigueur : 16 décembre 2026 · Dernière mise à jour : 17 décembre 2026 · Développeur : Shuanzhu Chai</p>
+
+<div class="tldr">
+<strong>En bref :</strong> Flow Note est une application de notes manuscrites qui privilégie le stockage local. Vos notes, enregistrements, photos et PDF restent sur votre appareil.
+Nous ne collectons, ne téléversons, ne vendons ni ne partageons vos données personnelles, et l’application ne contient ni publicité ni outil d’analyse tiers.
+</div>
+
+<h2>1. Ce que nous ne collectons pas</h2>
+<p>Le développeur ne collecte, ne reçoit et ne stocke aucune de vos données, notamment le contenu des notes, l’écriture manuscrite, les enregistrements audio, les photos,
+les documents PDF, le texte reconnu, les identifiants d’appareil, les données d’utilisation, la position ou les contacts. L’application ne contient aucun SDK de publicité, d’analyse ou
+de rapport de plantage et ne vous suit pas.</p>
+
+<h2>2. Où se trouvent vos données</h2>
+<table>
+<tr><th>Données</th><th>Traitement</th></tr>
+<tr><td>Notes, écriture, images, PDF importés, cartes mémoire</td><td>Stockés uniquement dans le bac à sable de l’app sur votre appareil.</td></tr>
+<tr><td>Enregistrements audio de cours</td><td>Stockés uniquement sur votre appareil, liés à la frise chronologique de l’écriture pour la lecture. Jamais téléversés.</td></tr>
+<tr><td>Reconnaissance de l’écriture manuscrite (pour la recherche)</td><td>Effectuée sur l’appareil avec le framework Vision d’Apple ; les résultats restent sur votre appareil.</td></tr>
+<tr><td>Recherche système (Spotlight) et widgets</td><td>Les titres et métadonnées similaires sont écrits uniquement dans l’index système de l’appareil et dans le conteneur partagé App Group, pour la recherche locale et l’affichage des widgets.</td></tr>
+<tr><td>Diagnostics de plantage et de blocage</td><td>Générés sur l’appareil par MetricKit d’iOS et stockés localement. Ils contiennent uniquement des piles d’appels, des motifs de fermeture et la version de l’appareil/du système, jamais le contenu des notes. Rien n’est téléversé automatiquement ; nous ne recevons un rapport que si vous l’exportez dans Réglages → Diagnostics et nous l’envoyez. Vous pouvez les effacer à tout moment.</td></tr>
+<tr><td>Statistiques de performance</td><td>L’app enregistre sur l’appareil la durée des opérations principales (par ex. ouvrir une note, enregistrer, exporter) — uniquement des nombres, un nombre limité d’échantillons récents, jamais le contenu des notes. Consultez-les ou effacez-les dans Réglages → Diagnostics → Performances. Elles ne sont pas téléversées automatiquement et ne sont jointes que lorsque vous envoyez l’e-mail de diagnostic.</td></tr>
+<tr><td>Journaux de l’app</td><td>L’app enregistre sur l’appareil des événements clés (par ex. si un enregistrement, un export ou une sauvegarde a réussi) et des codes d’erreur, en ne conservant que quelques centaines d’entrées récentes et jamais le contenu des notes. Consultez-les ou effacez-les dans Réglages → Diagnostics → Afficher le journal. Rien n’est téléversé automatiquement ; les journaux ne nous parviennent que si vous touchez « Envoyer les diagnostics » et envoyez l’e-mail.</td></tr>
+<tr><td>Réglages et préférences</td><td>Stockés localement sur l’appareil.</td></tr>
+</table>
+
+<h2>3. Sauvegardes, partages et retours que vous initiez</h2>
+<ul>
+<li><strong>Exporter une sauvegarde (.notebackup) :</strong> déclenché par vous ; le fichier est remis à la destination de votre choix via la feuille de partage du système. Ce qui se passe ensuite dépend de ce service.</li>
+<li><strong>Sauvegarde sur iCloud :</strong> déclenchée par vous ; la sauvegarde est enregistrée dans le dossier de l’app dans <em>votre propre</em> iCloud Drive et compte dans votre espace de stockage iCloud. Le développeur n’y a pas accès.</li>
+<li><strong>Exporter en PDF / images, partage système :</strong> déclenché par vous ; les données ne vont qu’à l’app ou au service que vous choisissez.</li>
+<li><strong>Envoi des diagnostics :</strong> déclenché par vous dans Réglages → Diagnostics. Un e-mail s’ouvre avec les diagnostics et les journaux en pièce jointe ; vous pouvez joindre en option jusqu’à 3 captures d’écran (vous pouvez ne pas en joindre). Vous les choisissez vous-même ; elles ne sont envoyées qu’avec l’e-mail que vous envoyez et ne sont jamais lues ni téléversées automatiquement.</li>
+<li><strong>Retour d’expérience :</strong> dans Réglages → Retour, vous pouvez envoyer une demande de fonctionnalité, une suggestion d’amélioration ou un rapport de bug. Un e-mail s’ouvre avec le texte que vous rédigez, suivi de la version de l’app, du modèle de l’appareil et de la version du système, et éventuellement jusqu’à 3 captures d’écran que vous choisissez vous-même. Il ne nous est envoyé que lorsque vous envoyez cet e-mail, ne sert qu’à traiter votre retour et n’est jamais téléversé automatiquement.</li>
+</ul>
+
+<h2>4. Autorisations</h2>
+<ul>
+<li><strong>Micro :</strong> utilisé uniquement lorsque vous enregistrez un cours ; les enregistrements restent sur votre appareil.</li>
+<li><strong>Photos :</strong> utilisées uniquement lorsque vous choisissez « Insérer une image », et seulement pour les photos que vous sélectionnez. L’app ne lit pas toute votre photothèque.</li>
+<li><strong>iCloud :</strong> utilisé uniquement pour la sauvegarde et la restauration que vous initiez.</li>
+</ul>
+
+<h2>5. Abonnements et achats</h2>
+<p>Les abonnements Pro et les achats uniques sont traités par l’App Store d’Apple. Apple gère vos informations de paiement ; le développeur ne reçoit jamais vos données de carte ou de paiement.
+Apple peut fournir au développeur des rapports de ventes et d’abonnements agrégés et anonymes qui ne vous identifient pas. Gérez ou résiliez vos abonnements dans Réglages → Compte Apple → Abonnements.</p>
+
+<h2>6. Vie privée des enfants</h2>
+<p>Comme nous ne collectons aucune donnée personnelle, l’app ne collecte pas sciemment d’informations personnelles auprès d’enfants de moins de 13 ans (moins de 14 ans en Chine continentale). Les mineurs doivent utiliser l’app et les abonnements avec l’accord d’un parent ou d’un tuteur.</p>
+
+<h2>7. Conservation et suppression</h2>
+<p>Vous gardez le plein contrôle. Supprimer un carnet ou désinstaller l’app efface les données stockées sur votre appareil.
+Si vous avez créé des sauvegardes iCloud, supprimez-les dans l’app Fichiers (iCloud Drive) ou dans Réglages → Compte Apple → iCloud → Gérer le stockage du compte.</p>
+
+<h2>8. Services tiers et partage</h2>
+<p>L’app n’intègre aucun SDK tiers de publicité, d’analyse, de rapport de plantage ou de réseau social. Elle n’utilise que des fonctionnalités système d’Apple : achats sur l’App Store (StoreKit), iCloud (uniquement lorsque vous sauvegardez ou restaurez), Vision (reconnaissance de l’écriture sur l’appareil), MetricKit (diagnostics sur l’appareil) et l’éditeur d’e-mail du système (uniquement lorsque vous envoyez un retour ou des diagnostics).
+Nous ne partageons, ne transférons ni ne divulguons publiquement vos informations personnelles à aucun tiers.</p>
+
+<h2>9. Vos droits</h2>
+<p>Vos notes restent sur votre propre appareil ; vous pouvez donc à tout moment les consulter et les modifier dans l’app, les exporter (PDF / images / sauvegarde), les supprimer (supprimer des carnets, vider « Supprimés récemment » ou désinstaller l’app) et retirer des autorisations dans les Réglages iOS (micro, photos).
+L’app n’a pas de compte, il n’y a donc rien à désactiver. Si vous nous avez envoyé un retour par e-mail et souhaitez qu’il soit supprimé, écrivez à l’adresse ci-dessous ; nous répondrons sous 15 jours ouvrés.</p>
+
+<h2>10. Lieu de stockage et transfert transfrontalier</h2>
+<p>Vos données sont sur votre appareil. Si vous utilisez la sauvegarde iCloud, elles sont stockées par iCloud d’Apple sous votre propre compte Apple (en Chine continentale, iCloud est exploité par le partenaire local d’Apple) ; le développeur n’y a pas accès. Les e-mails de retour que vous envoyez transitent par votre fournisseur de messagerie et par le nôtre. Nous ne transférons activement aucune information personnelle à l’étranger.</p>
+
+<h2>11. Modifications de cette politique</h2>
+<p>Si une future fonctionnalité modifie le traitement des données (par exemple la synchronisation dans le cloud), nous mettrons d’abord à jour cette politique et vous en informerons clairement dans l’app et sur la page de l’App Store.</p>
+
+<h2>12. Contact</h2>
+<p>Responsable du traitement des informations personnelles : Shuanzhu Chai (développeur individuel). Questions sur cette politique ou sur vos droits : <a href="mailto:admin@chaisz.com">admin@chaisz.com</a></p>
+
+</body>
+</html>

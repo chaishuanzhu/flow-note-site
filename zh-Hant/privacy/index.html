@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow Note 隱私權政策</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.7 -apple-system, BlinkMacSystemFont, "PingFang TC", "Helvetica Neue", sans-serif;
+         max-width: 760px; margin: 0 auto; padding: 32px 20px 80px; color: #1d1d1f; background: #fff; }
+  @media (prefers-color-scheme: dark) { body { color: #f5f5f7; background: #111; } a { color: #6ea8ff; } }
+  h1 { font-size: 30px; margin-bottom: 4px; }
+  h2 { font-size: 20px; margin-top: 36px; border-bottom: 1px solid rgba(128,128,128,.3); padding-bottom: 6px; }
+  .meta { color: #86868b; font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid rgba(128,128,128,.25); vertical-align: top; }
+  .tldr { background: rgba(0,122,255,.08); border-radius: 12px; padding: 14px 18px; }
+</style>
+</head>
+<body>
+
+<p><a href="../">← 返回首頁</a> · <a href="../terms/">使用者條款</a></p>
+
+<h1>Flow Note 隱私權政策</h1>
+<p class="meta">生效日期：2026 年 12 月 16 日 · 最近更新：2026 年 12 月 17 日 · 開發者：柴栓柱</p>
+
+<div class="tldr">
+<strong>一句話版本：</strong>Flow Note 是一款本機優先的手寫筆記 App。你的筆記、錄音、照片和 PDF 都儲存在你的裝置上，
+我們不收集、不上傳、不出售你的任何個人資料，也沒有廣告和第三方統計工具。
+</div>
+
+<h2>1. 我們不收集什麼</h2>
+<p>開發者不會收集、接收或儲存你的任何資料，包括但不限於：筆記內容、手寫筆跡、錄音、照片、PDF 文件、辨識出的文字、
+裝置辨識碼、使用習慣、位置資訊或聯絡人。App 不包含任何廣告 SDK、分析 SDK 或當機上報 SDK，也不會對你進行追蹤。</p>
+
+<h2>2. 資料存放在哪裡</h2>
+<table>
+<tr><th>資料</th><th>處理方式</th></tr>
+<tr><td>筆記、筆跡、圖片、匯入的 PDF、閃卡</td><td>僅儲存在你裝置的 App 沙盒中。</td></tr>
+<tr><td>課堂錄音</td><td>僅儲存在你的裝置上，與筆跡時間軸關聯用於回放，不會上傳。</td></tr>
+<tr><td>手寫文字辨識（用於搜尋）</td><td>使用 Apple 的 Vision 框架在裝置本機完成，辨識結果僅儲存在你的裝置上。</td></tr>
+<tr><td>系統搜尋（Spotlight）與小工具</td><td>筆記標題等資訊僅寫入你裝置上的系統索引和 App Group 共享儲存，用於本機搜尋和小工具展示。</td></tr>
+<tr><td>當機與卡頓診斷報告</td><td>由 iOS 的 MetricKit 在本機產生並儲存，只含呼叫堆疊、退出原因和裝置/系統版本，不含筆記內容。不會自動上傳；僅當你在「設定 → 診斷」中主動匯出並發送給我們時，我們才會收到。你可隨時清除。</td></tr>
+<tr><td>效能統計</td><td>App 在本機記錄核心操作（如開啟筆記、儲存、匯出）的耗時數字，僅保留最近的樣本，不含筆記內容，可在「設定 → 診斷 → 效能統計」查看和清除。同樣不會自動上傳，僅在你發送診斷資訊郵件時一並發送。</td></tr>
+<tr><td>App 記錄</td><td>App 在本機記錄關鍵事件（如儲存、匯出、備份是否成功）與錯誤碼，僅儲存最近的數百條，不含筆記內容。你可以在「設定 → 診斷 → 查看記錄」中查看和清除。不會自動上傳；僅當你點選「發送診斷資訊」並發出郵件時，記錄才會隨郵件發送給我們。</td></tr>
+<tr><td>設定與偏好</td><td>儲存在裝置本機（如預設紙張、手指書寫開關）。</td></tr>
+</table>
+
+<h2>3. 你主動發起的備份、分享與回饋</h2>
+<ul>
+<li><strong>匯出備份（.notebackup）：</strong>由你主動觸發，檔案透過系統分享面板交給你選擇的位置（檔案 App、AirDrop、雲端硬碟等）。之後的存放與處理由你選擇的服務負責。</li>
+<li><strong>備份到 iCloud：</strong>由你主動觸發，備份檔案存入你自己 Apple ID 下的 iCloud Drive（本 App 的專屬資料夾），佔用你的 iCloud 空間。開發者無法存取你的 iCloud 內容。</li>
+<li><strong>匯出 PDF / 圖片、系統分享：</strong>由你主動觸發，資料只發送到你選擇的目標 App 或服務。</li>
+<li><strong>發送診斷資訊：</strong>由你在「設定 → 診斷」中主動觸發，會開啟郵件並附上診斷報告和記錄；你可以選擇附帶最多 3 張截圖（可跳過），截圖由你自行挑選，僅隨你發出的這封郵件發送給我們，不會被自動讀取或上傳。</li>
+<li><strong>意見回饋：</strong>你可以在「設定 → 意見回饋」中發送新需求、功能最佳化或 BUG 回饋。該功能會開啟郵件，內容為你填寫的文字，末尾附帶 App 版本、裝置型號和系統版本，並可附帶最多 3 張你自行挑選的截圖（可不選）。這些內容只會隨你親自發出的這封郵件發送給我們，僅用於處理你的回饋，不會自動上傳。</li>
+</ul>
+
+<h2>4. App 權限說明</h2>
+<ul>
+<li><strong>麥克風：</strong>僅在你使用“課堂錄音”時用於錄製音訊，錄音儲存在本機。</li>
+<li><strong>照片：</strong>僅在你選擇“插入圖片”時，存取你主動選中的照片。我們不會讀取你的整個相簿。</li>
+<li><strong>iCloud：</strong>僅用於你主動觸發的備份與恢復。</li>
+</ul>
+
+<h2>5. 訂閱與購買</h2>
+<p>Pro 訂閱和一次性購買透過 Apple App Store 處理。付款資訊由 Apple 管理，開發者不會獲得你的銀行卡或支付資訊。
+Apple 可能向開發者提供匿名的銷售與訂閱匯總資料，這些資料不包含可辨識你個人身份的資訊。
+你可以在「設定 → Apple 帳號 → 訂閱」中管理或取消訂閱。</p>
+
+<h2>6. 兒童隱私</h2>
+<p>由於我們不收集任何個人資料，本 App 不會收集不滿 14 週歲未成年人的個人資訊。若你是未成年人，請在監護人的陪同和同意下使用本 App 與訂閱服務。</p>
+
+<h2>7. 資料保留與刪除</h2>
+<p>你的資料完全由你掌控：刪除筆記本或解除安裝 App，即可刪除儲存在裝置上的資料。
+如你使用過 iCloud 備份，請在「檔案」App 的 iCloud Drive 或「設定 → Apple 帳號 → iCloud → 管理帳號儲存空間」中刪除對應的備份檔案。</p>
+
+<h2>8. 第三方服務與資訊共享</h2>
+<p>本 App 不集成任何第三方廣告、統計、當機上報或社交 SDK。App 僅使用 Apple 提供的系統能力：App Store App 內購買（StoreKit）、iCloud（僅在你主動備份、恢復時）、Vision（本機手寫辨識）、MetricKit（本機診斷）以及系統郵件（僅在你主動發送回饋或診斷時）。
+我們不會向任何第三方共享、轉讓或公開披露你的個人資訊。</p>
+
+<h2>9. 你的權利</h2>
+<p>你的筆記等資料儲存在你自己的裝置上，你可以隨時：</p>
+<ul>
+<li><strong>查看與更正：</strong>在 App 中直接查看、修改你的筆記。</li>
+<li><strong>匯出與複製：</strong>透過「匯出 PDF / 圖片」或「備份與恢復」匯出你的資料。</li>
+<li><strong>刪除：</strong>刪除筆記本（可在“最近刪除”中徹底刪除）或解除安裝 App，即可刪除裝置上的資料。</li>
+<li><strong>撤回授權：</strong>在系統「設定」中隨時關閉本 App 的麥克風、照片權限。</li>
+</ul>
+<p>本 App 無需註冊帳號，因此不存在帳號註銷。若你曾透過郵件向我們發送過回饋內容，並希望我們刪除，請發郵件至下方聯絡郵箱，我們會在 15 個工作日內答復並處理。</p>
+
+<h2>10. 資訊儲存地點與跨境傳輸</h2>
+<p>你的資料存放在你自己的裝置上。如果你使用 iCloud 備份，資料由 Apple 提供的 iCloud 服務儲存在你自己的 Apple 帳號下（中國大陸地區的 iCloud 由 Apple 的合作運營方運營），開發者無法存取。你主動發送的回饋郵件，會經由你所使用的郵件服務和我們的郵箱服務傳輸。我們不會主動將任何個人資訊傳輸至境外。</p>
+
+<h2>11. 政策變更</h2>
+<p>如果未來功能變化導致資料處理方式改變（例如加入雲同步），我們會先更新本政策，並在 App 內和 App Store 頁面明確告知。</p>
+
+<h2>12. 聯絡我們</h2>
+<p>個人資訊處理者：柴栓柱（個人開發者）。如對本政策有疑問或需行使上述權利，請聯絡：<a href="mailto:admin@chaisz.com">admin@chaisz.com</a></p>
+
+</body>
+</html>

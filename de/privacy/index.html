@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow Note – Datenschutzerklärung</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Helvetica Neue", sans-serif;
+         max-width: 760px; margin: 0 auto; padding: 32px 20px 80px; color: #1d1d1f; background: #fff; }
+  @media (prefers-color-scheme: dark) { body { color: #f5f5f7; background: #111; } a { color: #6ea8ff; } }
+  h1 { font-size: 30px; margin-bottom: 4px; }
+  h2 { font-size: 20px; margin-top: 36px; border-bottom: 1px solid rgba(128,128,128,.3); padding-bottom: 6px; }
+  .meta { color: #86868b; font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid rgba(128,128,128,.25); vertical-align: top; }
+  .tldr { background: rgba(0,122,255,.08); border-radius: 12px; padding: 14px 18px; }
+</style>
+</head>
+<body>
+
+<p><a href="../">← Zurück zur Startseite</a> · <a href="../terms/">Nutzungsbedingungen</a></p>
+
+<h1>Flow Note – Datenschutzerklärung</h1>
+<p class="meta">Gültig ab: 16. Dezember 2026 · Zuletzt aktualisiert: 17. Dezember 2026 · Entwickler: Shuanzhu Chai</p>
+
+<div class="tldr">
+<strong>Kurz gesagt:</strong> Flow Note ist eine Notiz-App für handschriftliche Notizen mit Fokus auf lokale Speicherung. Deine Notizen, Aufnahmen, Fotos und PDFs bleiben auf deinem Gerät.
+Wir erheben, laden hoch, verkaufen oder teilen keine personenbezogenen Daten, und die App enthält weder Werbung noch Analysewerkzeuge von Drittanbietern.
+</div>
+
+<h2>1. Was wir nicht erheben</h2>
+<p>Der Entwickler erhebt, empfängt oder speichert keinerlei Daten von dir, darunter Notizinhalte, Handschrift, Audioaufnahmen, Fotos,
+PDF-Dokumente, erkannten Text, Gerätekennungen, Nutzungsdaten, Standort oder Kontakte. Die App enthält keine SDKs für Werbung, Analyse oder
+Absturzberichte und verfolgt dich nicht.</p>
+
+<h2>2. Wo deine Daten liegen</h2>
+<table>
+<tr><th>Daten</th><th>Verarbeitung</th></tr>
+<tr><td>Notizen, Handschrift, Bilder, importierte PDFs, Lernkarten</td><td>Werden ausschließlich in der App-Sandbox auf deinem Gerät gespeichert.</td></tr>
+<tr><td>Audioaufnahmen von Vorlesungen</td><td>Werden nur auf deinem Gerät gespeichert und für die Wiedergabe mit der Zeitleiste der Handschrift verknüpft. Sie werden nie hochgeladen.</td></tr>
+<tr><td>Handschrifterkennung (für die Suche)</td><td>Erfolgt auf dem Gerät mit Apples Vision-Framework; die Ergebnisse bleiben auf deinem Gerät.</td></tr>
+<tr><td>Systemsuche (Spotlight) und Widgets</td><td>Titel und ähnliche Metadaten werden nur in den Suchindex auf dem Gerät und in den gemeinsamen App-Group-Container geschrieben, für die lokale Suche und die Widget-Anzeige.</td></tr>
+<tr><td>Absturz- und Hang-Diagnosen</td><td>Werden auf dem Gerät von iOS MetricKit erzeugt und lokal gespeichert. Sie enthalten nur Aufrufstapel, Beendigungsgründe und Geräte-/iOS-Version – niemals Notizinhalte. Es wird nichts automatisch hochgeladen; wir erhalten einen Bericht nur, wenn du ihn unter Einstellungen → Diagnose exportierst und an uns sendest. Du kannst sie jederzeit löschen.</td></tr>
+<tr><td>Leistungsstatistik</td><td>Die App erfasst auf dem Gerät die Dauer zentraler Vorgänge (z. B. Notiz öffnen, Speichern, Exportieren) – nur Zahlen, eine begrenzte Zahl aktueller Messwerte, niemals Notizinhalte. Du kannst sie unter Einstellungen → Diagnose → Leistung ansehen oder löschen. Sie werden nicht automatisch hochgeladen, sondern nur mitgesendet, wenn du die Diagnose-E-Mail verschickst.</td></tr>
+<tr><td>App-Protokolle</td><td>Die App protokolliert auf dem Gerät wichtige Ereignisse (z. B. ob Speichern, Export oder Backup erfolgreich war) und Fehlercodes, behält nur die letzten paar hundert Einträge und niemals Notizinhalte. Du kannst sie unter Einstellungen → Diagnose → Protokoll anzeigen ansehen oder löschen. Nichts wird automatisch hochgeladen; Protokolle erreichen uns nur, wenn du auf „Diagnose senden“ tippst und die E-Mail abschickst.</td></tr>
+<tr><td>Einstellungen und Präferenzen</td><td>Werden lokal auf dem Gerät gespeichert.</td></tr>
+</table>
+
+<h2>3. Backups, Teilen und Feedback auf deine Initiative</h2>
+<ul>
+<li><strong>Backup exportieren (.notebackup):</strong> von dir ausgelöst; die Datei wird über das System-Teilen-Menü an das von dir gewählte Ziel übergeben. Was danach geschieht, regelt der jeweilige Dienst.</li>
+<li><strong>Backup in iCloud:</strong> von dir ausgelöst; das Backup wird im App-Ordner in <em>deinem eigenen</em> iCloud Drive gespeichert und zählt zu deinem iCloud-Speicher. Der Entwickler hat darauf keinen Zugriff.</li>
+<li><strong>PDF / Bilder exportieren, System-Teilen:</strong> von dir ausgelöst; die Daten gehen nur an die App oder den Dienst, die du auswählst.</li>
+<li><strong>Diagnose senden:</strong> von dir unter Einstellungen → Diagnose ausgelöst. Es öffnet sich eine E-Mail mit angehängten Diagnosen und Protokollen; optional kannst du bis zu 3 Screenshots anhängen (du kannst darauf verzichten). Du wählst sie selbst aus; sie werden nur mit der E-Mail gesendet, die du abschickst, und nie automatisch gelesen oder hochgeladen.</li>
+<li><strong>Feedback:</strong> Unter Einstellungen → Feedback kannst du einen Funktionswunsch, einen Verbesserungsvorschlag oder einen Fehlerbericht senden. Es öffnet sich eine E-Mail mit deinem Text, gefolgt von App-Version, Gerätemodell und Systemversion, optional mit bis zu 3 selbst gewählten Screenshots. Sie wird nur dann an uns gesendet, wenn du die E-Mail abschickst, dient nur der Bearbeitung deines Feedbacks und wird nie automatisch hochgeladen.</li>
+</ul>
+
+<h2>4. Berechtigungen</h2>
+<ul>
+<li><strong>Mikrofon:</strong> wird nur verwendet, wenn du eine Vorlesung aufnimmst; Aufnahmen bleiben auf deinem Gerät.</li>
+<li><strong>Fotos:</strong> wird nur verwendet, wenn du „Bild einfügen“ wählst, und nur für die Fotos, die du auswählst. Die App liest nicht deine gesamte Mediathek.</li>
+<li><strong>iCloud:</strong> wird nur für Backup und Wiederherstellung verwendet, die du selbst auslöst.</li>
+</ul>
+
+<h2>5. Abos und Käufe</h2>
+<p>Pro-Abos und Einmalkäufe werden über den Apple App Store abgewickelt. Apple verwaltet deine Zahlungsdaten; der Entwickler erhält nie deine Karten- oder Zahlungsdaten.
+Apple kann dem Entwickler aggregierte, anonyme Verkaufs- und Abo-Berichte bereitstellen, die dich nicht identifizieren. Abos verwaltest oder kündigst du unter Einstellungen → Apple-Account → Abonnements.</p>
+
+<h2>6. Datenschutz bei Kindern</h2>
+<p>Da wir keine personenbezogenen Daten erheben, erhebt die App wissentlich keine personenbezogenen Daten von Kindern unter 13 Jahren (in der Volksrepublik China unter 14 Jahren). Minderjährige sollten die App und Abos nur mit Zustimmung eines Elternteils oder Erziehungsberechtigten nutzen.</p>
+
+<h2>7. Aufbewahrung und Löschung</h2>
+<p>Du hast die volle Kontrolle. Wenn du ein Notizbuch löschst oder die App deinstallierst, werden die auf deinem Gerät gespeicherten Daten entfernt.
+Falls du iCloud-Backups erstellt hast, lösche sie in der Dateien-App (iCloud Drive) oder unter Einstellungen → Apple-Account → iCloud → Accountspeicher verwalten.</p>
+
+<h2>8. Dienste von Drittanbietern und Weitergabe</h2>
+<p>Die App bindet keine SDKs von Drittanbietern für Werbung, Analyse, Absturzberichte oder soziale Netzwerke ein. Sie nutzt nur Apple-Systemfunktionen: App-Store-Käufe (StoreKit), iCloud (nur wenn du sicherst oder wiederherstellst), Vision (Handschrifterkennung auf dem Gerät), MetricKit (Diagnose auf dem Gerät) und die System-E-Mail-Ansicht (nur wenn du Feedback oder Diagnosen sendest).
+Wir geben deine personenbezogenen Daten nicht an Dritte weiter, übermitteln oder veröffentlichen sie nicht.</p>
+
+<h2>9. Deine Rechte</h2>
+<p>Deine Notizen bleiben auf deinem eigenen Gerät. Du kannst sie daher jederzeit in der App ansehen und bearbeiten, exportieren (PDF / Bilder / Backup), löschen (Notizbücher löschen, „Zuletzt gelöscht“ leeren oder die App deinstallieren) und Berechtigungen in den iOS-Einstellungen widerrufen (Mikrofon, Fotos).
+Die App hat kein Konto, daher gibt es nichts zu deaktivieren. Wenn du uns Feedback per E-Mail geschickt hast und möchtest, dass es gelöscht wird, schreibe an die unten genannte Adresse; wir antworten innerhalb von 15 Werktagen.</p>
+
+<h2>10. Speicherort und grenzüberschreitende Übermittlung</h2>
+<p>Deine Daten liegen auf deinem Gerät. Wenn du das iCloud-Backup nutzt, werden die Daten von Apples iCloud unter deinem eigenen Apple-Account gespeichert (in der Volksrepublik China wird iCloud von Apples lokalem Partner betrieben); der Entwickler hat darauf keinen Zugriff. Feedback-E-Mails, die du sendest, laufen über deinen E-Mail-Anbieter und unseren. Wir übermitteln von uns aus keine personenbezogenen Daten ins Ausland.</p>
+
+<h2>11. Änderungen dieser Erklärung</h2>
+<p>Wenn eine künftige Funktion die Datenverarbeitung ändert (zum Beispiel Cloud-Synchronisierung), aktualisieren wir zuerst diese Erklärung und informieren dich deutlich in der App und auf der App-Store-Seite.</p>
+
+<h2>12. Kontakt</h2>
+<p>Verantwortlich für die Verarbeitung personenbezogener Daten: Shuanzhu Chai (Einzelentwickler). Fragen zu dieser Erklärung oder zu deinen Rechten: <a href="mailto:admin@chaisz.com">admin@chaisz.com</a></p>
+
+</body>
+</html>
