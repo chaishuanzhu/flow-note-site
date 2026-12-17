@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow Note · Handwriting-First Notebook for iPad & iPhone</title>
+<meta name="description" content="Flow Note is a handwriting-first note-taking app: pressure-sensitive writing with Apple Pencil, PDF annotation, a class-recording timeline, handwriting search and flashcards. Your data stays on your device. No ads, no tracking.">
+<meta property="og:title" content="Flow Note · A Handwriting-First Notebook">
+<meta property="og:description" content="Pressure-sensitive Apple Pencil writing, PDF annotation, handwriting search, class recording and flashcards. Your data stays on your device.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://note.chaisz.com/en/">
+<meta property="og:image" content="https://note.chaisz.com/assets/icon.png">
+<link rel="canonical" href="https://note.chaisz.com/en/">
+<link rel="alternate" hreflang="zh-CN" href="https://note.chaisz.com/">
+<link rel="alternate" hreflang="zh-TW" href="https://note.chaisz.com/zh-Hant/">
+<link rel="alternate" hreflang="en" href="https://note.chaisz.com/en/">
+<link rel="alternate" hreflang="ja" href="https://note.chaisz.com/ja/">
+<link rel="alternate" hreflang="ko" href="https://note.chaisz.com/ko/">
+<link rel="alternate" hreflang="de" href="https://note.chaisz.com/de/">
+<link rel="alternate" hreflang="fr" href="https://note.chaisz.com/fr/">
+<link rel="alternate" hreflang="es" href="https://note.chaisz.com/es/">
+<link rel="alternate" hreflang="x-default" href="https://note.chaisz.com/en/">
+<link rel="icon" href="../assets/icon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #fbfbfd; --card: #ffffff; --text: #1d1d1f; --muted: #6e6e73; --line: rgba(0,0,0,.08);
+    --accent: #4a6fa5; --accent-2: #7c5cbf; --soft: rgba(74,111,165,.10);
+    --paper: #fafaf5; --paper-line: rgba(70,110,170,.22); --ink: #23262d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0b0b0d; --card: #17171a; --text: #f5f5f7; --muted: #a1a1a6; --line: rgba(255,255,255,.10);
+            --accent: #7da2dd; --accent-2: #a78bfa; --soft: rgba(125,162,221,.14);
+            --paper: #1f2024; --paper-line: rgba(255,255,255,.10); --ink: #f2f2f2; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 17px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", "Helvetica Neue", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+         -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+  /* top bar */
+  header { position: sticky; top: 0; z-index: 10; backdrop-filter: saturate(180%) blur(18px);
+           background: color-mix(in srgb, var(--bg) 78%, transparent); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); }
+  .brand img { width: 28px; height: 28px; border-radius: 7px; }
+  nav { display: flex; gap: 22px; font-size: 15px; }
+  nav a { color: var(--muted); }
+  nav a:hover { color: var(--text); text-decoration: none; }
+  @media (max-width: 640px) { nav .hide-sm { display: none; } }
+
+  /* hero */
+  .hero { padding: 64px 0 40px; text-align: center; }
+  .hero .icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 12px 32px rgba(0,0,0,.18); }
+  h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.1; margin: 22px 0 12px; letter-spacing: -.02em; }
+  .grad { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: clamp(17px, 2.4vw, 21px); color: var(--muted); max-width: 640px; margin: 0 auto 28px; }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 24px; border-radius: 999px; font-weight: 600; font-size: 16px; border: 1px solid transparent; cursor: pointer; }
+  .btn.primary { background: var(--text); color: var(--bg); }
+  .btn.primary:hover { text-decoration: none; opacity: .88; }
+  .btn.ghost { background: var(--soft); color: var(--accent); }
+  .btn.ghost:hover { text-decoration: none; }
+  .btn[aria-disabled="true"] { opacity: .55; cursor: default; }
+  .note { margin-top: 12px; font-size: 14px; color: var(--muted); }
+
+  /* device mock (pure SVG/CSS, no personal content) */
+  .device { margin: 44px auto 0; max-width: 860px; border-radius: 28px; padding: 12px; background: linear-gradient(145deg, #3a3b40, #151619);
+            box-shadow: 0 40px 80px -20px rgba(40,50,90,.45); }
+  .screen { border-radius: 18px; overflow: hidden; background: #e5e5ea; }
+  .toolbar { display: flex; align-items: center; gap: 14px; padding: 10px 16px; background: color-mix(in srgb, var(--card) 92%, #888); border-bottom: 1px solid var(--line); }
+  .dot { width: 18px; height: 18px; border-radius: 50%; }
+  .tool { width: 28px; height: 28px; border-radius: 50%; background: var(--soft); }
+  .tool.on { background: var(--accent); }
+  .sep { width: 1px; height: 22px; background: var(--line); }
+  .stage { display: flex; justify-content: center; padding: 22px 0 0; background: #e5e5ea; }
+  @media (prefers-color-scheme: dark) { .stage, .screen { background: #2a2a2d; } }
+  .paper { width: min(72%, 540px); aspect-ratio: 3/3.6; background: var(--paper); border-radius: 6px 6px 0 0;
+           box-shadow: 0 2px 12px rgba(0,0,0,.12); position: relative; overflow: hidden; }
+  .paper svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  /* sections */
+  section { padding: 76px 0; }
+  .eyebrow { color: var(--accent); font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+  h2 { font-size: clamp(28px, 4.4vw, 42px); line-height: 1.18; margin: 8px 0 14px; letter-spacing: -.015em; }
+  .sub { color: var(--muted); max-width: 640px; margin: 0 0 36px; }
+  .center { text-align: center; } .center .sub { margin-left: auto; margin-right: auto; }
+
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
+  .card .ico { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; font-size: 24px;
+               background: var(--soft); margin-bottom: 14px; }
+  .card h3 { margin: 0 0 6px; font-size: 19px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(255,159,10,.16); color: #d98200; vertical-align: 2px; margin-left: 6px; }
+
+  .band { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 820px; margin: 0 auto; }
+  .chip { padding: 8px 16px; border-radius: 999px; background: var(--soft); color: var(--accent); font-size: 15px; font-weight: 600; }
+
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+  th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+  th { font-size: 14px; color: var(--muted); font-weight: 600; background: color-mix(in srgb, var(--card) 94%, #888); }
+  tr:last-child td { border-bottom: 0; }
+  td.c, th.c { text-align: center; width: 22%; }
+  .yes { color: #2e9e5b; font-weight: 700; } .no { color: var(--muted); }
+
+  .privacy { display: grid; gap: 28px; grid-template-columns: 1fr; align-items: center; }
+  @media (min-width: 820px) { .privacy { grid-template-columns: 1.1fr .9fr; } }
+  .shield { font-size: 84px; text-align: center; }
+  ul.ticks { list-style: none; padding: 0; margin: 0; }
+  ul.ticks li { padding: 6px 0 6px 30px; position: relative; }
+  ul.ticks li::before { content: "✓"; position: absolute; left: 0; color: #2e9e5b; font-weight: 800; }
+
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; margin-bottom: 12px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--muted); margin: 10px 0 0; font-size: 15.5px; }
+
+  .final { text-align: center; }
+  footer { border-top: 1px solid var(--line); padding: 30px 0 50px; color: var(--muted); font-size: 14px; }
+  footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; }
+  footer .links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .langs { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; }
+  .langs a[aria-current="true"] { color: var(--text); font-weight: 700; pointer-events: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="../assets/icon.png" alt="Flow Note icon"> Flow Note</a>
+    <nav>
+      <a class="hide-sm" href="#features">Features</a>
+      <a class="hide-sm" href="#pro">Free & Pro</a>
+      <a class="hide-sm" href="#privacy">Privacy</a>
+      <a href="#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap hero">
+  <img class="icon" src="../assets/icon.png" alt="Flow Note">
+  <h1>Writing, <span class="grad">the way it should flow</span></h1>
+  <p class="lead">Flow Note is a handwriting-first notebook. Pressure-sensitive Apple Pencil writing, PDF annotation, handwriting search, class recording and flashcards, with your data kept on your own device.</p>
+  <div class="cta">
+    <a id="download-btn" class="btn primary" href="#download">Download on the App Store</a>
+    <a class="btn ghost" href="#features">Explore Features</a>
+  </div>
+  <p class="note" id="hero-note">For iPad and iPhone · Requires iOS / iPadOS 17 or later</p>
+
+  <div class="device" role="img" aria-label="Illustration of handwritten notes in Flow Note on iPad">
+    <div class="screen">
+      <div class="toolbar">
+        <span class="tool"></span><span class="tool"></span><span class="sep"></span>
+        <span class="tool on"></span><span class="tool"></span><span class="tool"></span><span class="tool"></span>
+        <span class="sep"></span>
+        <span class="dot" style="background:#111"></span><span class="dot" style="background:#2f5fd0"></span>
+        <span class="dot" style="background:#d0463f"></span><span class="dot" style="background:#3c9a55"></span>
+        <span class="dot" style="background:#e8812e"></span>
+      </div>
+      <div class="stage">
+        <div class="paper">
+          <svg viewBox="0 0 300 360" preserveAspectRatio="none" aria-hidden="true">
+            <g stroke="var(--paper-line)" stroke-width="1">
+              <path d="M0 40H300M0 64H300M0 88H300M0 112H300M0 136H300M0 160H300M0 184H300M0 208H300M0 232H300M0 256H300M0 280H300M0 304H300M0 328H300M0 352H300"/>
+            </g>
+            <path d="M44 0V360" stroke="rgba(208,70,63,.35)" stroke-width="1.2"/>
+            <g fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M58 56c6-14 12-14 14 0s-6 18-12 14M80 60c4-8 8-8 10 0s6 6 10-2M106 52v16M106 60c8-8 16-8 16 2s-8 8-16 8"/>
+              <path d="M130 58c4-10 12-10 14 0M150 50l-4 20M158 60c8-6 14-4 14 4s-8 8-14 4"/>
+              <path d="M58 104c20-6 40 6 60-2s36-4 56 0" stroke-width="2"/>
+              <path d="M58 128c14-8 26 8 40 0s26-6 40 2 26 4 40-4"/>
+              <path d="M58 152c18-4 34 6 50 0s30-6 46 0"/>
+            </g>
+            <g fill="none" stroke="#2f5fd0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M62 196c14-18 28 16 44-2s30 16 46-2 30-6 46 4"/>
+              <path d="M62 224l30-14 30 14 30-14 30 14" stroke-width="2"/>
+            </g>
+            <rect x="58" y="242" width="150" height="14" rx="3" fill="rgba(255,214,10,.45)"/>
+            <g fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round">
+              <path d="M62 250c10-8 20 4 30-2s22-4 32 2 22 2 32-4 22-2 28 2"/>
+              <path d="M58 276c24-4 44 8 70 0s50-6 74 2"/>
+              <path d="M58 300c18-6 36 6 54 0"/>
+            </g>
+            <circle cx="238" cy="300" r="26" fill="none" stroke="#d0463f" stroke-width="2.4"/>
+            <path d="M226 300l8 9 16-18" fill="none" stroke="#d0463f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Features</div>
+      <h2>Designed for people who take notes seriously</h2>
+      <p class="sub">From lectures and meetings to creative drafts, write, read, listen and review in a single notebook.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="ico">✍️</div><h3>Pressure-Sensitive Writing</h3><p>Built on PencilKit, Apple Pencil writing is low-latency and responds to every stroke. Pen, highlighter, eraser and lasso are all here, with unified undo and redo.</p></div>
+      <div class="card"><div class="ico">🖌️</div><h3>Creative Brushes</h3><p>Pressure-sensitive ink is free. Grainy charcoal and flat marker are Pro brushes, and your strokes can be saved and exported.</p></div>
+      <div class="card"><div class="ico">📄</div><h3>PDF Annotation</h3><p>Import slides, papers and books, then write notes right on the page. Handles files with thousands of pages and outline navigation, and annotations are saved together with the original when you export.</p></div>
+      <div class="card"><div class="ico">🔎</div><h3>Handwriting Search</h3><p>Handwriting is recognized and indexed on your device. Search a keyword in your library to find the page you wrote it on, and system Spotlight works too.</p></div>
+      <div class="card"><div class="ico">🎙️</div><h3>Class Recording Timeline</h3><p>Take notes while you record. Every stroke is tied to a point in the recording, so you can jump to exactly where you wrote it when you listen back.</p></div>
+      <div class="card"><div class="ico">🗂️</div><h3>Flashcard Review</h3><p>Turn handwritten key points into flashcards in one tap and quiz yourself anytime. Notebooks can also be organized by term and subject.</p></div>
+      <div class="card"><div class="ico">♾️</div><h3>Infinite Canvas & Layers</h3><p>Mind maps and sketches aren't limited by page size. Multiple layers keep your base draft and annotations separate, so edits never interfere.</p></div>
+      <div class="card"><div class="ico">🖼️</div><h3>Images & Sharing</h3><p>Insert photos and move, resize or rotate them. Share a PDF from another app to import it directly. Export to PDF or PNG (transparent background is Pro).</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap center">
+    <div class="eyebrow">Paper</div>
+    <h2>14 paper types, light and dark</h2>
+    <p class="sub">A different notebook for every occasion. In Dark Mode, light paper can darken automatically and ink colors invert to match, so writing at night is easy on the eyes.</p>
+    <div class="chips">
+      <span class="chip">Blank</span><span class="chip">Ruled</span><span class="chip">Grid</span><span class="chip">Dot Grid</span><span class="chip">College Ruled</span><span class="chip">Narrow Ruled</span><span class="chip">Left Margin</span><span class="chip">Cornell</span><span class="chip">Checklist</span><span class="chip">Music Staff</span><span class="chip">Storyboard</span><span class="chip">Isometric</span><span class="chip">Calligraphy Grid</span><span class="chip">Engineering Grid</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Details</div>
+      <h2>Great feel comes from the little details</h2>
+    </div>
+    <div class="grid" style="margin-top:36px">
+      <div class="card"><div class="ico">✏️</div><h3>Pencil Double-Tap</h3><p>Double-tap Apple Pencil to switch tools. You can customize the action in Settings.</p></div>
+      <div class="card"><div class="ico">📱</div><h3>Great on iPhone Too</h3><p>Toggle finger writing with one tap, or use Light Markup mode to browse and jot a quick note anytime.</p></div>
+      <div class="card"><div class="ico">🧩</div><h3>Home Screen Widget</h3><p>Keep your recent notes on the Home Screen and tap to jump right back to where you left off.</p></div>
+      <div class="card"><div class="ico">☁️</div><h3>iCloud Backup & Restore</h3><p>Back up your notes to your own iCloud and restore them in one tap on a new device.</p></div>
+      <div class="card"><div class="ico">📚</div><h3>Template Packs</h3><p>Template packs for class, creative work and more, ready to apply when you create a new notebook.</p></div>
+      <div class="card"><div class="ico">🗑️</div><h3>Trash & Favorites</h3><p>Recover anything deleted by mistake. Star the notes you use most, and organize by folder, subject and term.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pro" class="band">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Free & Pro</div>
+      <h2>Free is plenty. Upgrade when you need more.</h2>
+      <p class="sub">Core writing, PDF annotation, search and export are free to use. Pro is for power users, with a yearly subscription (1-month free trial) or a one-time lifetime purchase.</p>
+    </div>
+    <table>
+      <thead><tr><th>Feature</th><th class="c">Free</th><th class="c">Pro</th></tr></thead>
+      <tbody>
+        <tr><td>Handwriting, PDF annotation, handwriting search, PDF / image export</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+        <tr><td>Number of notebooks</td><td class="c no">Up to 7</td><td class="c yes">Unlimited</td></tr>
+        <tr><td>Class recording length</td><td class="c no">60 minutes per notebook</td><td class="c yes">Unlimited</td></tr>
+        <tr><td>Number of flashcards</td><td class="c no">20 per notebook</td><td class="c yes">Unlimited</td></tr>
+        <tr><td>Premium brushes such as charcoal and marker</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+        <tr><td>Transparent-background PNG export</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+        <tr><td>iCloud backup & restore</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+      </tbody>
+    </table>
+    <p class="note center" style="text-align:center">Subscriptions are processed through Apple in-app purchase and can be managed or canceled anytime in your App Store account. Cancel during the free trial and you won't be charged.</p>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap privacy">
+    <div>
+      <div class="eyebrow">Privacy</div>
+      <h2>Your notes belong to you alone</h2>
+      <p class="sub" style="margin-bottom:18px">Flow Note is a local-first app.</p>
+      <ul class="ticks">
+        <li>Notes, strokes, recordings, photos and PDFs are stored on your device</li>
+        <li>No ads, no third-party analytics, no account sign-up</li>
+        <li>The developer never collects, uploads or sells any of your data</li>
+        <li>Handwriting recognition happens on your device and is never uploaded to a server</li>
+        <li>Feedback is sent only when you choose to email us, and you decide what to include</li>
+      </ul>
+      <p style="margin-top:18px"><a href="../privacy/">Read the full Privacy Policy →</a></p>
+    </div>
+    <div class="shield" aria-hidden="true">🔒</div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap" style="max-width:780px">
+    <div class="center"><div class="eyebrow">FAQ</div><h2>Things you might want to know</h2></div>
+    <div style="margin-top:30px">
+      <details><summary>Do I need an Apple Pencil?</summary><p>It's recommended for the best experience, but not required. Turn on Finger Writing to write with your finger. It's on by default on iPhone.</p></details>
+      <details><summary>Which devices are supported?</summary><p>iPad and iPhone running iOS / iPadOS 17.0 or later. Pair your iPad with Apple Pencil for the full pressure-sensitive writing experience.</p></details>
+      <details><summary>Are my notes uploaded to your servers?</summary><p>No. Your data stays on your device, and you can choose to back it up to your own iCloud. The developer can't see your notes.</p></details>
+      <details><summary>How do I move to a new device?</summary><p>On your old device, create an iCloud backup in Settings → Backup & Restore, then restore it on your new device.</p></details>
+      <details><summary>How do I cancel my subscription?</summary><p>Manage or cancel it on your iPhone or iPad in Settings → [your name] → Subscriptions. You can also tap Restore Purchases in the app.</p></details>
+      <details><summary>How do I send feedback or suggestions?</summary><p>In the app, open Settings → Send Feedback, choose New Feature, Improvement or Bug Report, write your thoughts and attach up to 3 screenshots, then send us an email. You can also write to us directly at <a href="mailto:admin@chaisz.com">admin@chaisz.com</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="download" class="final">
+  <div class="wrap">
+    <img class="icon" src="../assets/icon.png" alt="" style="width:84px;height:84px;border-radius:19px;box-shadow:0 10px 28px rgba(0,0,0,.18)">
+    <h2 style="margin-top:20px">Start writing today</h2>
+    <p class="sub" style="margin-left:auto;margin-right:auto">Search for “Flow Note” on the App Store and download it for free.</p>
+    <div class="cta">
+      <a id="store-btn" class="btn primary" href="#download" aria-disabled="true">Download on the App Store</a>
+      <a class="btn ghost" href="mailto:admin@chaisz.com?subject=Flow%20Note%20launch%20notification">Notify me at launch</a>
+    </div>
+    <p class="note" id="store-note">Coming soon to the App Store. Stay tuned.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div>© 2026 Flow Note · 柴栓柱</div>
+      <div class="links">
+        <a href="../privacy/">Privacy Policy</a>
+        <a href="../terms/">Terms of Use</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener">Subscription Terms (Apple Standard EULA)</a>
+        <a href="mailto:admin@chaisz.com">Contact us: admin@chaisz.com</a>
+      </div>
+    </div>
+    <div class="langs"><a href="/" hreflang="zh-CN" lang="zh-CN">简体中文</a> <a href="/zh-Hant/" hreflang="zh-TW" lang="zh-TW">繁體中文</a> <a href="/en/" hreflang="en" lang="en" aria-current="true">English</a> <a href="/ja/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/" hreflang="ko" lang="ko">한국어</a> <a href="/de/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/" hreflang="fr" lang="fr">Français</a> <a href="/es/" hreflang="es" lang="es">Español</a></div>
+  </div>
+</footer>
+
+<script>
+  // Fill in after the app is live, e.g. "https://apps.apple.com/app/flow-note/id1234567890".
+  // While empty, the download buttons show a "coming soon" state.
+  var APP_STORE_URL = "";
+  var TXT_LIVE = "Free to download, with an optional Pro subscription.";
+  var TXT_SOON = "Coming soon to the App Store · For iPad and iPhone (iOS / iPadOS 17+)";
+
+  if (APP_STORE_URL) {
+    ["download-btn", "store-btn"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.href = APP_STORE_URL;
+      el.removeAttribute("aria-disabled");
+      el.setAttribute("rel", "noopener");
+    });
+    var n = document.getElementById("store-note"); if (n) n.textContent = TXT_LIVE;
+  } else {
+    var hero = document.getElementById("hero-note");
+    if (hero) hero.textContent = TXT_SOON;
+    var s = document.getElementById("store-btn");
+    if (s) s.addEventListener("click", function (e) { e.preventDefault(); });
+  }
+
+  // Remember an explicit language choice; on the first visit to the root page, follow the browser language.
+  document.querySelectorAll(".langs a").forEach(function (a) {
+    a.addEventListener("click", function () { try { localStorage.setItem("flownote.lang", a.getAttribute("hreflang")); } catch (e) {} });
+  });
+
+</script>
+</body>
+</html>

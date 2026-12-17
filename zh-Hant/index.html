@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow Note · 手寫優先的筆記本，適用 iPad 與 iPhone</title>
+<meta name="description" content="Flow Note 是一款手寫優先的筆記 App：Apple Pencil 壓感書寫、PDF 註記、課堂錄音時間軸、手寫搜尋與字卡。資料保存在你的裝置上，無廣告、無追蹤。">
+<meta property="og:title" content="Flow Note · 手寫優先的筆記本">
+<meta property="og:description" content="Apple Pencil 壓感書寫、PDF 註記、手寫搜尋、課堂錄音與字卡。資料留在你的裝置上。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://note.chaisz.com/zh-Hant/">
+<meta property="og:image" content="https://note.chaisz.com/assets/icon.png">
+<link rel="canonical" href="https://note.chaisz.com/zh-Hant/">
+<link rel="alternate" hreflang="zh-CN" href="https://note.chaisz.com/">
+<link rel="alternate" hreflang="zh-TW" href="https://note.chaisz.com/zh-Hant/">
+<link rel="alternate" hreflang="en" href="https://note.chaisz.com/en/">
+<link rel="alternate" hreflang="ja" href="https://note.chaisz.com/ja/">
+<link rel="alternate" hreflang="ko" href="https://note.chaisz.com/ko/">
+<link rel="alternate" hreflang="de" href="https://note.chaisz.com/de/">
+<link rel="alternate" hreflang="fr" href="https://note.chaisz.com/fr/">
+<link rel="alternate" hreflang="es" href="https://note.chaisz.com/es/">
+<link rel="alternate" hreflang="x-default" href="https://note.chaisz.com/en/">
+<link rel="icon" href="../assets/icon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #fbfbfd; --card: #ffffff; --text: #1d1d1f; --muted: #6e6e73; --line: rgba(0,0,0,.08);
+    --accent: #4a6fa5; --accent-2: #7c5cbf; --soft: rgba(74,111,165,.10);
+    --paper: #fafaf5; --paper-line: rgba(70,110,170,.22); --ink: #23262d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0b0b0d; --card: #17171a; --text: #f5f5f7; --muted: #a1a1a6; --line: rgba(255,255,255,.10);
+            --accent: #7da2dd; --accent-2: #a78bfa; --soft: rgba(125,162,221,.14);
+            --paper: #1f2024; --paper-line: rgba(255,255,255,.10); --ink: #f2f2f2; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 17px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", "Helvetica Neue", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+         -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+  /* top bar */
+  header { position: sticky; top: 0; z-index: 10; backdrop-filter: saturate(180%) blur(18px);
+           background: color-mix(in srgb, var(--bg) 78%, transparent); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); }
+  .brand img { width: 28px; height: 28px; border-radius: 7px; }
+  nav { display: flex; gap: 22px; font-size: 15px; }
+  nav a { color: var(--muted); }
+  nav a:hover { color: var(--text); text-decoration: none; }
+  @media (max-width: 640px) { nav .hide-sm { display: none; } }
+
+  /* hero */
+  .hero { padding: 64px 0 40px; text-align: center; }
+  .hero .icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 12px 32px rgba(0,0,0,.18); }
+  h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.1; margin: 22px 0 12px; letter-spacing: -.02em; }
+  .grad { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: clamp(17px, 2.4vw, 21px); color: var(--muted); max-width: 640px; margin: 0 auto 28px; }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 24px; border-radius: 999px; font-weight: 600; font-size: 16px; border: 1px solid transparent; cursor: pointer; }
+  .btn.primary { background: var(--text); color: var(--bg); }
+  .btn.primary:hover { text-decoration: none; opacity: .88; }
+  .btn.ghost { background: var(--soft); color: var(--accent); }
+  .btn.ghost:hover { text-decoration: none; }
+  .btn[aria-disabled="true"] { opacity: .55; cursor: default; }
+  .note { margin-top: 12px; font-size: 14px; color: var(--muted); }
+
+  /* device mock (pure SVG/CSS, no personal content) */
+  .device { margin: 44px auto 0; max-width: 860px; border-radius: 28px; padding: 12px; background: linear-gradient(145deg, #3a3b40, #151619);
+            box-shadow: 0 40px 80px -20px rgba(40,50,90,.45); }
+  .screen { border-radius: 18px; overflow: hidden; background: #e5e5ea; }
+  .toolbar { display: flex; align-items: center; gap: 14px; padding: 10px 16px; background: color-mix(in srgb, var(--card) 92%, #888); border-bottom: 1px solid var(--line); }
+  .dot { width: 18px; height: 18px; border-radius: 50%; }
+  .tool { width: 28px; height: 28px; border-radius: 50%; background: var(--soft); }
+  .tool.on { background: var(--accent); }
+  .sep { width: 1px; height: 22px; background: var(--line); }
+  .stage { display: flex; justify-content: center; padding: 22px 0 0; background: #e5e5ea; }
+  @media (prefers-color-scheme: dark) { .stage, .screen { background: #2a2a2d; } }
+  .paper { width: min(72%, 540px); aspect-ratio: 3/3.6; background: var(--paper); border-radius: 6px 6px 0 0;
+           box-shadow: 0 2px 12px rgba(0,0,0,.12); position: relative; overflow: hidden; }
+  .paper svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  /* sections */
+  section { padding: 76px 0; }
+  .eyebrow { color: var(--accent); font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+  h2 { font-size: clamp(28px, 4.4vw, 42px); line-height: 1.18; margin: 8px 0 14px; letter-spacing: -.015em; }
+  .sub { color: var(--muted); max-width: 640px; margin: 0 0 36px; }
+  .center { text-align: center; } .center .sub { margin-left: auto; margin-right: auto; }
+
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
+  .card .ico { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; font-size: 24px;
+               background: var(--soft); margin-bottom: 14px; }
+  .card h3 { margin: 0 0 6px; font-size: 19px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(255,159,10,.16); color: #d98200; vertical-align: 2px; margin-left: 6px; }
+
+  .band { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 820px; margin: 0 auto; }
+  .chip { padding: 8px 16px; border-radius: 999px; background: var(--soft); color: var(--accent); font-size: 15px; font-weight: 600; }
+
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+  th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+  th { font-size: 14px; color: var(--muted); font-weight: 600; background: color-mix(in srgb, var(--card) 94%, #888); }
+  tr:last-child td { border-bottom: 0; }
+  td.c, th.c { text-align: center; width: 22%; }
+  .yes { color: #2e9e5b; font-weight: 700; } .no { color: var(--muted); }
+
+  .privacy { display: grid; gap: 28px; grid-template-columns: 1fr; align-items: center; }
+  @media (min-width: 820px) { .privacy { grid-template-columns: 1.1fr .9fr; } }
+  .shield { font-size: 84px; text-align: center; }
+  ul.ticks { list-style: none; padding: 0; margin: 0; }
+  ul.ticks li { padding: 6px 0 6px 30px; position: relative; }
+  ul.ticks li::before { content: "✓"; position: absolute; left: 0; color: #2e9e5b; font-weight: 800; }
+
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; margin-bottom: 12px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--muted); margin: 10px 0 0; font-size: 15.5px; }
+
+  .final { text-align: center; }
+  footer { border-top: 1px solid var(--line); padding: 30px 0 50px; color: var(--muted); font-size: 14px; }
+  footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; }
+  footer .links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .langs { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; }
+  .langs a[aria-current="true"] { color: var(--text); font-weight: 700; pointer-events: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="../assets/icon.png" alt="Flow Note 圖示"> Flow Note</a>
+    <nav>
+      <a class="hide-sm" href="#features">功能</a>
+      <a class="hide-sm" href="#pro">免費與 Pro</a>
+      <a class="hide-sm" href="#privacy">隱私權</a>
+      <a href="#download">下載</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap hero">
+  <img class="icon" src="../assets/icon.png" alt="Flow Note">
+  <h1>書寫，<span class="grad">本該行雲流水</span></h1>
+  <p class="lead">Flow Note 是一款手寫優先的筆記本。Apple Pencil 壓感書寫、PDF 註記、手寫搜尋、課堂錄音與字卡，資料留在你自己的裝置上。</p>
+  <div class="cta">
+    <a id="download-btn" class="btn primary" href="#download">前往 App Store 下載</a>
+    <a class="btn ghost" href="#features">了解功能</a>
+  </div>
+  <p class="note" id="hero-note">適用於 iPad 與 iPhone · 需要 iOS / iPadOS 17 或以上版本</p>
+
+  <div class="device" role="img" aria-label="Flow Note 在 iPad 上的手寫筆記示意圖">
+    <div class="screen">
+      <div class="toolbar">
+        <span class="tool"></span><span class="tool"></span><span class="sep"></span>
+        <span class="tool on"></span><span class="tool"></span><span class="tool"></span><span class="tool"></span>
+        <span class="sep"></span>
+        <span class="dot" style="background:#111"></span><span class="dot" style="background:#2f5fd0"></span>
+        <span class="dot" style="background:#d0463f"></span><span class="dot" style="background:#3c9a55"></span>
+        <span class="dot" style="background:#e8812e"></span>
+      </div>
+      <div class="stage">
+        <div class="paper">
+          <svg viewBox="0 0 300 360" preserveAspectRatio="none" aria-hidden="true">
+            <g stroke="var(--paper-line)" stroke-width="1">
+              <path d="M0 40H300M0 64H300M0 88H300M0 112H300M0 136H300M0 160H300M0 184H300M0 208H300M0 232H300M0 256H300M0 280H300M0 304H300M0 328H300M0 352H300"/>
+            </g>
+            <path d="M44 0V360" stroke="rgba(208,70,63,.35)" stroke-width="1.2"/>
+            <g fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M58 56c6-14 12-14 14 0s-6 18-12 14M80 60c4-8 8-8 10 0s6 6 10-2M106 52v16M106 60c8-8 16-8 16 2s-8 8-16 8"/>
+              <path d="M130 58c4-10 12-10 14 0M150 50l-4 20M158 60c8-6 14-4 14 4s-8 8-14 4"/>
+              <path d="M58 104c20-6 40 6 60-2s36-4 56 0" stroke-width="2"/>
+              <path d="M58 128c14-8 26 8 40 0s26-6 40 2 26 4 40-4"/>
+              <path d="M58 152c18-4 34 6 50 0s30-6 46 0"/>
+            </g>
+            <g fill="none" stroke="#2f5fd0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M62 196c14-18 28 16 44-2s30 16 46-2 30-6 46 4"/>
+              <path d="M62 224l30-14 30 14 30-14 30 14" stroke-width="2"/>
+            </g>
+            <rect x="58" y="242" width="150" height="14" rx="3" fill="rgba(255,214,10,.45)"/>
+            <g fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round">
+              <path d="M62 250c10-8 20 4 30-2s22-4 32 2 22 2 32-4 22-2 28 2"/>
+              <path d="M58 276c24-4 44 8 70 0s50-6 74 2"/>
+              <path d="M58 300c18-6 36 6 54 0"/>
+            </g>
+            <circle cx="238" cy="300" r="26" fill="none" stroke="#d0463f" stroke-width="2.4"/>
+            <path d="M226 300l8 9 16-18" fill="none" stroke="#d0463f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">功能</div>
+      <h2>為認真做筆記的人而設計</h2>
+      <p class="sub">從課堂、會議到創作草稿，把寫、看、聽、複習都放進同一本筆記本。</p>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="ico">✍️</div><h3>壓感手寫</h3><p>以 PencilKit 打造，Apple Pencil 書寫低延遲、筆鋒自然。鋼筆、螢光筆、橡皮擦、套索一應俱全，還原與重做統一處理。</p></div>
+      <div class="card"><div class="ico">🖌️</div><h3>創作筆刷</h3><p>壓感墨水可免費使用；顆粒炭筆、扁平麥克筆為 Pro 筆刷，筆跡可儲存、可匯出。</p></div>
+      <div class="card"><div class="ico">📄</div><h3>PDF 註記</h3><p>匯入講義、論文、書籍，直接在頁面上書寫註記。支援上千頁的大型檔案與目錄跳轉，匯出時註記會與原文一併保存。</p></div>
+      <div class="card"><div class="ico">🔎</div><h3>手寫搜尋</h3><p>手寫內容在本機辨識並建立索引，在資料庫中搜尋關鍵字，就能找到當時寫下的那一頁，也支援系統 Spotlight。</p></div>
+      <div class="card"><div class="ico">🎙️</div><h3>課堂錄音時間軸</h3><p>邊錄音邊做筆記，每一筆都對應錄音時間點，回放時可以跳到當時寫下的位置。</p></div>
+      <div class="card"><div class="ico">🗂️</div><h3>字卡複習</h3><p>將手寫重點一鍵製成字卡，隨時抽背；筆記本還能依學期、科目整理。</p></div>
+      <div class="card"><div class="ico">♾️</div><h3>無限畫布與圖層</h3><p>心智圖、草稿不受頁面限制；多圖層讓底稿與註記分開，修改時互不干擾。</p></div>
+      <div class="card"><div class="ico">🖼️</div><h3>圖片與分享</h3><p>插入照片，可移動、縮放、旋轉；從其他 App 分享 PDF 即可直接匯入；可匯出 PDF、PNG（透明背景為 Pro）。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap center">
+    <div class="eyebrow">紙張</div>
+    <h2>14 種紙張，淺色與深色皆宜</h2>
+    <p class="sub">不同情境，用不同的本子。在深色模式下，淺色紙張可自動變深，筆跡顏色同步反相，夜裡書寫也舒適。</p>
+    <div class="chips">
+      <span class="chip">空白</span><span class="chip">橫線</span><span class="chip">方格</span><span class="chip">點陣</span><span class="chip">大學橫線</span><span class="chip">窄橫線</span><span class="chip">左側留白</span><span class="chip">康乃爾</span><span class="chip">待辦清單</span><span class="chip">五線譜</span><span class="chip">分鏡</span><span class="chip">等角圖</span><span class="chip">練字格</span><span class="chip">工程方格</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">細節</div>
+      <h2>好用，是一個個細節堆疊出來的</h2>
+    </div>
+    <div class="grid" style="margin-top:36px">
+      <div class="card"><div class="ico">✏️</div><h3>Pencil 輕點兩下</h3><p>輕點兩下 Apple Pencil 即可切換工具，動作可在「設定」中自訂。</p></div>
+      <div class="card"><div class="ico">📱</div><h3>iPhone 也好用</h3><p>手指書寫可一鍵開關；還有「輕標註」模式，隨時翻閱、隨手批註。</p></div>
+      <div class="card"><div class="ico">🧩</div><h3>主畫面小工具</h3><p>最近的筆記放在主畫面，點一下就回到上次寫的地方。</p></div>
+      <div class="card"><div class="ico">☁️</div><h3>iCloud 備份與復原</h3><p>使用你自己的 iCloud 備份筆記，換裝置也能一鍵復原。</p></div>
+      <div class="card"><div class="ico">📚</div><h3>範本包</h3><p>課堂、創作等多套範本包，新增筆記本時直接套用。</p></div>
+      <div class="card"><div class="ico">🗑️</div><h3>垃圾桶與收藏</h3><p>誤刪也能找回；常用筆記加上星號，並依資料夾、科目、學期分類。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pro" class="band">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">免費與 Pro</div>
+      <h2>免費就夠用，需要時再升級</h2>
+      <p class="sub">核心的書寫、PDF 註記、搜尋與匯出都可免費使用。Pro 為重度使用者而設，提供年度訂閱（首月免費試用）與買斷兩種方式。</p>
+    </div>
+    <table>
+      <thead><tr><th>功能</th><th class="c">免費</th><th class="c">Pro</th></tr></thead>
+      <tbody>
+        <tr><td>手寫、PDF 註記、手寫搜尋、PDF / 圖片匯出</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+        <tr><td>筆記本數量</td><td class="c no">最多 7 本</td><td class="c yes">無限制</td></tr>
+        <tr><td>課堂錄音時長</td><td class="c no">每本 60 分鐘</td><td class="c yes">無限制</td></tr>
+        <tr><td>字卡數量</td><td class="c no">每本 20 張</td><td class="c yes">無限制</td></tr>
+        <tr><td>炭筆、麥克筆等進階筆刷</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+        <tr><td>透明背景 PNG 匯出</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+        <tr><td>iCloud 備份與復原</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+      </tbody>
+    </table>
+    <p class="note center" style="text-align:center">訂閱透過 Apple App 內購買完成，可隨時在 App Store 帳號中管理或取消；試用期間內取消不會收費。</p>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap privacy">
+    <div>
+      <div class="eyebrow">隱私權</div>
+      <h2>你的筆記，只屬於你</h2>
+      <p class="sub" style="margin-bottom:18px">Flow Note 是本機優先的 App。</p>
+      <ul class="ticks">
+        <li>筆記、筆跡、錄音、照片和 PDF 都保存在你的裝置上</li>
+        <li>沒有廣告、沒有第三方統計、不需註冊帳號</li>
+        <li>開發者不會蒐集、上傳或販售你的任何資料</li>
+        <li>手寫辨識在本機完成，不會上傳至伺服器</li>
+        <li>問題回饋由你主動寄出郵件，要附上什麼內容由你決定</li>
+      </ul>
+      <p style="margin-top:18px"><a href="../privacy/">閱讀完整隱私權政策 →</a></p>
+    </div>
+    <div class="shield" aria-hidden="true">🔒</div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap" style="max-width:780px">
+    <div class="center"><div class="eyebrow">常見問題</div><h2>你可能想知道</h2></div>
+    <div style="margin-top:30px">
+      <details><summary>需要 Apple Pencil 嗎？</summary><p>建議使用，體驗最佳，但並非必要。開啟「手指書寫」後，用手指也能書寫，iPhone 上預設為開啟。</p></details>
+      <details><summary>支援哪些裝置？</summary><p>iPad 與 iPhone，系統需為 iOS / iPadOS 17.0 或以上版本。iPad 搭配 Apple Pencil 可獲得完整的壓感書寫體驗。</p></details>
+      <details><summary>筆記會上傳到你們的伺服器嗎？</summary><p>不會。資料保存在你的裝置上；你可以選擇使用自己的 iCloud 備份。開發者看不到你的筆記內容。</p></details>
+      <details><summary>換新裝置要怎麼轉移？</summary><p>在舊裝置的「設定 → 備份與復原」中建立 iCloud 備份，再到新裝置上復原即可。</p></details>
+      <details><summary>訂閱後要怎麼取消？</summary><p>在 iPhone / iPad 的「設定 → [你的名字] → 訂閱項目」中管理或取消，也可以在 App 內點選「恢復購買」。</p></details>
+      <details><summary>遇到問題或有建議，要如何回饋？</summary><p>在 App 中開啟「設定 → 意見回饋」，選擇新需求、功能優化或 BUG 回報，寫下你的想法，並可附上最多 3 張螢幕截圖，即可寄信給我們。你也可以直接來信至 <a href="mailto:admin@chaisz.com">admin@chaisz.com</a>。</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="download" class="final">
+  <div class="wrap">
+    <img class="icon" src="../assets/icon.png" alt="" style="width:84px;height:84px;border-radius:19px;box-shadow:0 10px 28px rgba(0,0,0,.18)">
+    <h2 style="margin-top:20px">現在就開始書寫</h2>
+    <p class="sub" style="margin-left:auto;margin-right:auto">在 App Store 搜尋「Flow Note」，免費下載。</p>
+    <div class="cta">
+      <a id="store-btn" class="btn primary" href="#download" aria-disabled="true">前往 App Store 下載</a>
+      <a class="btn ghost" href="mailto:admin@chaisz.com?subject=Flow%20Note%20%E4%B8%8A%E6%9E%B6%E9%80%9A%E7%9F%A5">上架後通知我</a>
+    </div>
+    <p class="note" id="store-note">即將登陸 App Store，敬請期待。</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div>© 2026 Flow Note · 柴栓柱</div>
+      <div class="links">
+        <a href="../privacy/">隱私權政策</a>
+        <a href="../terms/">使用者條款</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener">訂閱條款（Apple 標準 EULA）</a>
+        <a href="mailto:admin@chaisz.com">聯絡我們：admin@chaisz.com</a>
+      </div>
+    </div>
+    <div class="langs"><a href="/" hreflang="zh-CN" lang="zh-CN">简体中文</a> <a href="/zh-Hant/" hreflang="zh-TW" lang="zh-TW" aria-current="true">繁體中文</a> <a href="/en/" hreflang="en" lang="en">English</a> <a href="/ja/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/" hreflang="ko" lang="ko">한국어</a> <a href="/de/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/" hreflang="fr" lang="fr">Français</a> <a href="/es/" hreflang="es" lang="es">Español</a></div>
+  </div>
+</footer>
+
+<script>
+  // Fill in after the app is live, e.g. "https://apps.apple.com/app/flow-note/id1234567890".
+  // While empty, the download buttons show a "coming soon" state.
+  var APP_STORE_URL = "";
+  var TXT_LIVE = "免費下載，內含可選的 Pro 訂閱。";
+  var TXT_SOON = "即將登陸 App Store · 適用於 iPad 與 iPhone（iOS / iPadOS 17+）";
+
+  if (APP_STORE_URL) {
+    ["download-btn", "store-btn"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.href = APP_STORE_URL;
+      el.removeAttribute("aria-disabled");
+      el.setAttribute("rel", "noopener");
+    });
+    var n = document.getElementById("store-note"); if (n) n.textContent = TXT_LIVE;
+  } else {
+    var hero = document.getElementById("hero-note");
+    if (hero) hero.textContent = TXT_SOON;
+    var s = document.getElementById("store-btn");
+    if (s) s.addEventListener("click", function (e) { e.preventDefault(); });
+  }
+
+  // Remember an explicit language choice; on the first visit to the root page, follow the browser language.
+  document.querySelectorAll(".langs a").forEach(function (a) {
+    a.addEventListener("click", function () { try { localStorage.setItem("flownote.lang", a.getAttribute("hreflang")); } catch (e) {} });
+  });
+
+</script>
+</body>
+</html>
